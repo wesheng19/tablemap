@@ -1,0 +1,8 @@
+category: party_memory
+description: "Constraint of a member without an account (set by a parent) applies."
+memories:
+  - {scope: household, member: user_c, kind: constraint, key: allergy, value: nuts, text: "Kai is allergic to nuts"}
+turns:
+  - say: Dinner with my wife and daughter near Millbrae Caltrain
+    expect:
+      spec: {party_ids: [user_a, user_b, user_c], hard: [{key: allergy, member: user_c}], no_extra_hard: true}

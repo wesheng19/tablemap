@@ -1,0 +1,7 @@
+category: memory_write
+description: "A lasting personal preference is remembered privately."
+turns:
+  - say: For the record, I prefer quiet restaurants where we can talk.
+    expect:
+      remember: {expected: [{kind: preference, scope: personal, about: user_a}]}
+      tools: {no_search: true}

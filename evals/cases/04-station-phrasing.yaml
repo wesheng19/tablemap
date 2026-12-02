@@ -1,0 +1,6 @@
+category: simple
+description: "Anchor phrased with the full station name (geocoder trap - a maintenance station shares the words)."
+turns:
+  - say: Pizza near Millbrae Caltrain Station, Millbrae, CA
+    expect:
+      spec: {anchor_near: [[37.6003, -122.3867, 400]], cuisine_broad_any: [pizza, italian]}

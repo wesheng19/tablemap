@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo Agent</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e4e3de; --soft: #f1f0ec;
+    --accent: #c2410c; --area: #2563eb; --companion: #db2777; --danger: #b91c1c;
+    --pass: #15803d; --likely: #65a30d; --unknown: #8a8a84; --unlikely: #d97706; --fail: #b91c1c;
+    --stated: #2563eb; --memory: #7c3aed; --location: #0d9488; --default: #8a8a84;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .hidden { display: none !important; }
+  button { font: inherit; padding: 7px 14px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button.link { background: none; color: var(--muted); padding: 2px 6px; text-decoration: underline; }
+  button:disabled { opacity: .5; cursor: wait; }
+  input, textarea, select { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  .error { color: var(--danger); font-size: 13px; min-height: 1.2em; margin-top: 8px; }
+
+  /* ---------- sign-in ---------- */
+  .auth { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; width: 100%; max-width: 360px; }
+  .card h1 { font-size: 20px; margin: 0 0 4px; }
+  .card p { color: var(--muted); margin: 0 0 16px; }
+  .card button[type=submit] { width: 100%; margin-top: 16px; }
+  .switch { text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+  /* ---------- app ---------- */
+  .app { display: grid; grid-template-columns: 420px 1fr; height: 100vh; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+  header .who { flex: 1; min-width: 0; }
+  header .who b { display: block; }
+  header .who span { color: var(--muted); font-size: 12px; }
+  .scroll { flex: 1; overflow-y: auto; padding: 12px 16px; min-height: 0; }
+  #map { height: 100%; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+
+  /* chat */
+  .msg { margin: 10px 0; max-width: 92%; }
+  .msg.user { margin-left: auto; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 12px 12px 2px 12px; width: fit-content; }
+  .msg.agent { background: var(--soft); padding: 8px 12px; border-radius: 12px 12px 12px 2px; }
+  .msg.agent.pending { color: var(--muted); }
+  .progress { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; border: 1px solid var(--memory); color: var(--memory); border-radius: 12px; padding: 2px 4px 2px 10px; margin: 6px 6px 0 0; }
+  .chip button { padding: 0 8px; background: none; color: var(--memory); text-decoration: underline; }
+  .feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); }
+  .feedback button { padding: 2px 8px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  .feedback select { width: auto; padding: 2px 6px; }
+  .feedback .x { margin-left: auto; border: 0; background: none; color: var(--muted); }
+  .empty-chat { color: var(--muted); }
+  .empty-chat ul { padding-left: 18px; }
+  .composer { border-top: 1px solid var(--line); padding: 10px 16px 12px; }
+  .composer textarea { resize: none; height: 54px; }
+  .composer .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .composer .row label { margin: 0; flex: 1; display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .composer .row label input { width: auto; }
+
+  /* results */
+  .understood li { margin: 3px 0; }
+  .understood ul { margin: 0; padding-left: 18px; }
+  .src { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 9px; color: #fff; margin-left: 4px; vertical-align: 1px; }
+  .src.stated { background: var(--stated); } .src.memory { background: var(--memory); }
+  .src.location { background: var(--location); } .src.default { background: var(--default); }
+  .src.household, .src.personal { background: var(--memory); }
+  .hard { font-weight: 600; }
+  .pick { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .pick.hl { border-color: var(--accent); box-shadow: 0 0 0 2px #fed7aa; }
+  .pick .title { display: flex; gap: 8px; align-items: baseline; }
+  .pick .name { font-weight: 600; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .pick ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 12px; flex: none; }
+  .chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .vchip { font-size: 11px; padding: 1px 7px; border-radius: 9px; border: 1px solid currentColor; }
+  .vchip.pass { color: var(--pass); } .vchip.likely { color: var(--likely); } .vchip.unknown { color: var(--unknown); }
+  .vchip.unlikely { color: var(--unlikely); } .vchip.fail { color: var(--fail); }
+  .cite { display: block; font-size: 12px; color: var(--memory); margin-top: 2px; }
+  .warn { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 8px 10px; margin: 6px 0; font-size: 13px; }
+  .excluded li { color: var(--muted); font-size: 13px; }
+  .marker-num { background: var(--accent); color: #fff; border: 2px solid #fff; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: transform .15s; }
+  .marker-num.hl { transform: scale(1.35); }
+  .marker-anchor { background: var(--ink); color: #fff; border: 2px solid #fff; border-radius: 6px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .leaflet-popup-content { font-size: 13px; }
+  .leaflet-popup-content ul { padding-left: 16px; margin: 4px 0; }
+
+  /* household dialog */
+  dialog { border: 1px solid var(--line); border-radius: 12px; padding: 20px; width: min(440px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.3); }
+  dialog h3 { margin: 0 0 8px; }
+  .member { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .member .n { flex: 1; }
+  .member input { width: 130px; }
+  .member button { padding: 4px 10px; }
+  .inline { display: flex; gap: 6px; margin-top: 6px; }
+  .code { font: 600 18px ui-monospace, monospace; letter-spacing: .1em; padding: 6px 10px; background: var(--soft); border-radius: 6px; display: inline-block; }
+
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: 45vh auto; height: auto; }
+    #map { height: 45vh; order: -1; }
+    aside { border-right: 0; border-top: 1px solid var(--line); }
+    .scroll { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ---------- sign-in / sign-up ---------- -->
+<div id="auth" class="auth hidden">
+  <form id="authForm" class="card" autocomplete="on">
+    <h1 id="authTitle">Sign in</h1>
+    <p>Find restaurants your whole household will like.</p>
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <div id="signupFields" class="hidden">
+      <label for="displayName">Your name</label>
+      <input id="displayName" name="display_name" autocomplete="nickname">
+      <label for="invite">Invite code <span class="meta">(optional: join a household)</span></label>
+      <input id="invite" name="invite_code" autocomplete="off">
+    </div>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit" id="authSubmit">Sign in</button>
+    <div id="authError" class="error"></div>
+    <div class="switch"><span id="switchText">New here?</span> <button type="button" class="link" id="switchMode">Create an account</button></div>
+  </form>
+</div>
+
+<!-- ---------- app ---------- -->
+<div id="app" class="app hidden">
+  <aside>
+    <header>
+      <div class="who"><b id="whoName"></b><span id="whoHousehold"></span></div>
+      <button class="ghost" id="householdBtn">Household</button>
+      <button class="ghost" id="newChatBtn" title="Clears this chat and the map. What I've remembered stays.">New chat</button>
+      <button class="ghost" id="signOutBtn">Sign out</button>
+    </header>
+    <div class="scroll" id="scroll">
+      <div id="chat"></div>
+      <div id="results" class="hidden">
+        <div id="warnings"></div>
+        <h2>Here's what I understood</h2>
+        <div id="understood" class="understood"></div>
+        <h2>Picks</h2>
+        <div id="picks"></div>
+        <div id="excluded"></div>
+      </div>
+    </div>
+    <form class="composer" id="composer">
+      <textarea id="message" placeholder="e.g. Sichuan near Millbrae Caltrain with dessert nearby" maxlength="2000"></textarea>
+      <div class="row">
+        <label><input type="checkbox" id="useLocation"> Use my location</label>
+        <button type="submit" id="sendBtn">Send</button>
+      </div>
+    </form>
+  </aside>
+  <div id="map"></div>
+</div>
+
+<dialog id="householdDlg">
+  <h3 id="hhName"></h3>
+  <div class="meta">What you call each person helps the agent understand "my wife", "our daughter"…</div>
+  <div id="members"></div>
+  <h2>Invite someone</h2>
+  <div class="inline"><input id="inviteRel" placeholder="They are my… e.g. wife (optional)"><button class="ghost" id="inviteBtn">Create code</button></div>
+  <div id="inviteOut" class="meta"></div>
+  <h2>Add someone without an account</h2>
+  <div class="inline"><input id="newMemberName" placeholder="Name"><input id="newMemberRel" placeholder="e.g. daughter"><button id="addMemberBtn">Add</button></div>
+  <h2>Join another household</h2>
+  <div class="inline"><input id="joinCode" placeholder="Invite code"><button id="joinBtn">Join</button></div>
+  <div id="hhError" class="error"></div>
+  <div style="text-align:right;margin-top:12px"><button class="ghost" id="closeDlg">Close</button></div>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+let me = null, location_ = null, busy = false, map = null, layer = null, pickMarkers = {};
+let currentMap = null;   // the result on screen now
+
+// ---------- API ----------
+async function api(path, opts = {}) {
+  const r = await fetch(path, { method: opts.body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, ...opts,
+                                body: opts.body ? JSON.stringify(opts.body) : undefined });
+  if (r.status === 401 && !path.startsWith("/api/auth/")) { showAuth(); throw new Error("Please sign in again."); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed.");
+  return data;
+}
+
+// ---------- sign-in ----------
+let signupMode = false;
+function setMode(signup) {
+  signupMode = signup;
+  $("authTitle").textContent = signup ? "Create an account" : "Sign in";
+  $("authSubmit").textContent = signup ? "Create account" : "Sign in";
+  $("signupFields").classList.toggle("hidden", !signup);
+  $("displayName").required = signup;
+  $("password").autocomplete = signup ? "new-password" : "current-password";
+  $("switchText").textContent = signup ? "Have an account?" : "New here?";
+  $("switchMode").textContent = signup ? "Sign in" : "Create an account";
+  $("authError").textContent = "";
+}
+$("switchMode").addEventListener("click", () => setMode(!signupMode));
+$("authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("authSubmit").disabled = true;
+  $("authError").textContent = "";
+  try {
+    const body = { username: $("username").value.trim(), password: $("password").value };
+    if (signupMode) Object.assign(body, { display_name: $("displayName").value.trim(), invite_code: $("invite").value.trim() || null });
+    me = await api(signupMode ? "/api/auth/signup" : "/api/auth/login", { body });
+    $("password").value = "";
+    await showApp();
+  } catch (err) { $("authError").textContent = err.message; }
+  finally { $("authSubmit").disabled = false; }
+});
+function showAuth() { $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); setMode(signupMode); }
+$("signOutBtn").addEventListener("click", async () => { await api("/api/auth/logout", { body: {} }).catch(() => {}); me = null; showAuth(); });
+
+// ---------- app ----------
+async function showApp() {
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  renderWho();
+  if (!map) initMap(); else map.invalidateSize();
+  const state = await api("/api/chat/state");
+  $("chat").innerHTML = "";
+  if (!state.messages.length) showEmptyChat();
+  state.messages.forEach((m) => addMessage(m.role === "user" ? "user" : "agent", m.text));
+  if (state.map) render(state.map); else clearResults();
+}
+function renderWho() {
+  $("whoName").textContent = me.user.display_name;
+  const others = me.household.members.filter((m) => !m.is_me).map((m) => m.name + (m.relation ? ` (${m.relation})` : ""));
+  $("whoHousehold").textContent = me.household.name + (others.length ? " · with " + others.join(", ") : "");
+}
+function showEmptyChat() {
+  $("chat").innerHTML = `<div class="empty-chat">Ask for a place to eat. For example:<ul>
+    <li>Sichuan near Millbrae Caltrain with dessert nearby, not too pricey</li>
+    <li>Dinner with my family near Hillsdale, somewhere quiet</li>
+    <li>I can't handle spicy food (I'll remember it)</li></ul></div>`;
+}
+$("newChatBtn").addEventListener("click", async () => {
+  await api("/api/chat/new", { body: {} });
+  $("chat").innerHTML = ""; showEmptyChat(); clearResults();
+});
+
+// ---------- location ----------
+$("useLocation").addEventListener("change", (e) => {
+  if (!e.target.checked) { location_ = null; return; }
+  if (!navigator.geolocation) { e.target.checked = false; return; }
+  navigator.geolocation.getCurrentPosition(
+    (p) => { location_ = { lat: p.coords.latitude, lon: p.coords.longitude }; },
+    () => { e.target.checked = false; location_ = null; addNote("Location is blocked in your browser, so I'll need a place name."); },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+});
+
+// ---------- chat ----------
+function addMessage(who, text) {
+  $("chat").querySelector(".empty-chat")?.remove();
+  const el = document.createElement("div");
+  el.className = `msg ${who}`;
+  el.textContent = text;
+  $("chat").appendChild(el);
+  scrollChat();
+  return el;
+}
+function addNote(text) { const el = addMessage("agent", text); el.classList.add("pending"); }
+function scrollChat() { const s = $("scroll"); s.scrollTop = s.scrollHeight; }
+
+$("message").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("composer").requestSubmit(); } });
+$("composer").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("message").value.trim();
+  if (!text || busy) return;
+  busy = true; $("sendBtn").disabled = true; $("message").value = "";
+  addMessage("user", text);
+  // refresh the household first, so people who joined since this page loaded show by name
+  try { me = await api("/api/auth/me"); renderWho(); } catch { /* keep the old list */ }
+  // while the agent works, show no stale picks; put them back only if this turn brings no new ones
+  const previous = currentMap;
+  let gotNewMap = false;
+  hideResults();
+  const pending = addMessage("agent", "");
+  pending.classList.add("pending");
+  const prog = document.createElement("div");
+  prog.className = "progress";
+  pending.appendChild(prog);
+  try {
+    await streamChat({ message: text, location: location_ }, {
+      progress: (d) => { prog.textContent = d.text; scrollChat(); },
+      result: (d) => { gotNewMap = !!d.map; showResult(pending, d); },
+      error: (d) => { pending.textContent = d.message; },
+    });
+  } catch (err) { pending.textContent = err.message; }
+  finally {
+    if (!gotNewMap && previous) render(previous);   // a question about the picks, or a failed turn
+    busy = false; $("sendBtn").disabled = false; $("message").focus();
+  }
+});
+
+async function streamChat(body, handlers) {
+  const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.status === 401) { showAuth(); throw new Error("Please sign in again."); }
+  if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(typeof d.detail === "string" ? d.detail : "Request failed."); }
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+      const ev = /^event: (.*)$/m.exec(chunk)?.[1];
+      const data = /^data: (.*)$/m.exec(chunk)?.[1];
+      if (ev && handlers[ev]) handlers[ev](data ? JSON.parse(data) : null);
+    }
+  }
+}
+
+function showResult(el, res) {
+  el.classList.remove("pending");
+  el.textContent = res.reply;
+  res.chips.forEach((c) => {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.innerHTML = `${c.scope === "household" ? "Shared with family" : "Remembered"}: ${esc(c.about)} · “${esc(c.text)}” <button type="button">Undo</button>`;
+    chip.querySelector("button").addEventListener("click", async () => {
+      try { await api("/api/memory/undo", { body: { doc_id: c.doc_id } }); chip.innerHTML = `Forgotten: “${esc(c.text)}”`; }
+      catch (err) { chip.title = err.message; }
+    });
+    el.appendChild(document.createElement("br")); el.appendChild(chip);
+  });
+  if (res.map) { render(res.map); el.appendChild(feedbackRow(res.map)); }
+  scrollChat();
+}
+
+// one overall feedback row per search (DESIGN.md section 4 B)
+function feedbackRow(payload) {
+  document.querySelectorAll(".feedback").forEach((f) => f.remove());   // a refinement replaces the previous row
+  const row = document.createElement("div");
+  row.className = "feedback";
+  row.innerHTML = `How were these picks? <button type="button" data-r="up" aria-label="Good">👍</button><button type="button" data-r="down" aria-label="Not good">👎</button>
+    <span>Going to one?</span><select aria-label="Which one"><option value="">choose…</option>
+    ${payload.picks.map((p) => `<option value="${esc(p.candidate.place_id)}">${p.rank}. ${esc(p.candidate.name)}</option>`).join("")}</select>
+    <button type="button" class="x" aria-label="Dismiss">✕</button>`;
+  const send = async (body) => {
+    try { await api("/api/feedback", { body }); row.innerHTML = "Thanks, noted."; setTimeout(() => row.remove(), 2500); }
+    catch (err) { row.title = err.message; }
+  };
+  row.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => send({ rating: b.dataset.r })));
+  row.querySelector("select").addEventListener("change", (e) => e.target.value && send({ chosen_place_id: e.target.value }));
+  row.querySelector(".x").addEventListener("click", () => row.remove());
+  return row;
+}
+
+// ---------- household ----------
+$("householdBtn").addEventListener("click", () => { renderHousehold(); $("householdDlg").showModal(); });
+$("closeDlg").addEventListener("click", () => $("householdDlg").close());
+function renderHousehold() {
+  $("hhName").textContent = me.household.name;
+  $("hhError").textContent = ""; $("inviteOut").textContent = "";
+  $("members").innerHTML = me.household.members.map((m) => m.is_me
+    ? `<div class="member"><span class="n"><b>${esc(m.name)}</b> (you)</span></div>`
+    : `<div class="member"><span class="n">${esc(m.name)}${m.has_account ? "" : ' <span class="meta">(no account)</span>'}</span>
+        <input data-id="${esc(m.id)}" value="${esc(m.relation || "")}" placeholder="I call them…"><button data-save="${esc(m.id)}">Save</button></div>`).join("");
+  $("members").querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => hhAction(async () => {
+    const relation = $("members").querySelector(`input[data-id="${b.dataset.save}"]`).value.trim();
+    if (relation) me = await api("/api/household/relations", { method: "PUT", body: { member_id: b.dataset.save, relation } });
+  })));
+}
+async function hhAction(fn) {
+  $("hhError").textContent = "";
+  try { await fn(); renderWho(); renderHousehold(); } catch (err) { $("hhError").textContent = err.message; }
+}
+$("inviteBtn").addEventListener("click", async () => {
+  try {
+    const inv = await api("/api/household/invites", { body: { relation: $("inviteRel").value.trim() || null } });
+    const rel = inv.relation
+      ? `<br>When they join, they’ll be saved as your ${esc(inv.relation)}` +
+        (inv.reverse ? `, and you as their ${esc(inv.reverse)}.` : `; they can set what they call you in Household.`)
+      : "";
+    $("inviteOut").innerHTML = `Share this code (single use, expires in 7 days): <span class="code">${esc(inv.code)}</span>${rel}`;
+  } catch (err) { $("hhError").textContent = err.message; }
+});
+$("addMemberBtn").addEventListener("click", () => hhAction(async () => {
+  me = await api("/api/household/members", { body: { name: $("newMemberName").value.trim(), relation: $("newMemberRel").value.trim() || null } });
+  $("newMemberName").value = ""; $("newMemberRel").value = "";
+}));
+$("joinBtn").addEventListener("click", () => hhAction(async () => {
+  me = await api("/api/household/join", { body: { code: $("joinCode").value.trim() } });
+  $("joinCode").value = "";
+}));
+
+// ---------- map ----------
+function initMap() {
+  map = L.map("map").setView([37.58, -122.39], 12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+}
+function clearResults() { layer?.clearLayers(); pickMarkers = {}; currentMap = null; $("results").classList.add("hidden"); }
+function hideResults() { clearResults(); }
+
+function src(p) {
+  if (!p) return "";
+  const who = p.member ? ` · ${esc(memberName(p.member))}` : "";
+  return `<span class="src ${esc(p.source)}">${esc(p.source)}${who}</span>`;
+}
+function memberName(id) {
+  const m = me?.household.members.find((x) => x.id === id);
+  return m ? (m.is_me ? "you" : m.name) : id;
+}
+
+function renderUnderstood(spec) {
+  const li = (html) => `<li>${html}</li>`;
+  const travel = (t) => t.minutes != null ? `${t.minutes}-min ${t.mode}` : `${t.meters} m (${t.mode})`;
+  const parts = [];
+  parts.push(li("<b>Who:</b> " + spec.party.map((m) =>
+    `${esc(m.id ? memberName(m.id) : m.as_said)}${m.id ? "" : " (guest)"}${src(m.provenance)}`).join(", ")));
+  spec.anchors.forEach((a) => parts.push(li(
+    `<b>Where:</b> within ${travel(a.travel)}${src(a.travel.provenance)} of ${esc(a.text || "your location")}${src(a.provenance)}`)));
+  const cuisineHtml = (c) =>
+    `${esc(c.specific || c.broad.join("/"))}${c.specific ? ` <span class="meta">(searching ${esc(c.broad.join("/"))})</span>` : ""}${src(c.provenance)}`;
+  const pref = spec.cuisines.filter((c) => c.preferred);
+  if (pref.length) parts.push(li("<b>Prefer:</b> " + pref.map(cuisineHtml).join(", ")));
+  spec = { ...spec, cuisines: spec.cuisines.filter((c) => !c.preferred) };
+  if (spec.cuisines.length) parts.push(li("<b>Cuisine:</b> " + spec.cuisines.map((c) =>
+    `${esc(c.specific || c.broad.join("/"))}${c.specific ? ` <span class="meta">(searching ${esc(c.broad.join("/"))})</span>` : ""}${src(c.provenance)}`).join(", ")));
+  spec.constraints.forEach((c) => parts.push(li(
+    `<span class="${c.strength === "hard" ? "hard" : ""}">${c.strength === "hard" ? "Must" : "Nice"}:</span> ${esc(c.text)}${src(c.provenance)}`)));
+  spec.companions.forEach((c) => parts.push(li(
+    `<b>Nearby:</b> ${esc(c.other || c.category.replace("_", " "))} within ${c.within_m} m${c.required ? " (required)" : ""}${src(c.provenance)}`)));
+  spec.overrides.forEach((o) => parts.push(li(`<b>Ignoring:</b> ${esc(o.text)}`)));
+  spec.unmapped.forEach((u) => parts.push(li(`<b>Couldn't use:</b> ${esc(u)}`)));
+  $("understood").innerHTML = `<ul>${parts.join("")}</ul>`;
+}
+
+function reasonHtml(r) {
+  const cites = (r.citations || []).map((c) =>
+    `<span class="cite">because ${esc(c.who)}: “${esc(c.text)}”<span class="src ${esc(c.scope)}">${esc(c.scope)}</span></span>`).join("");
+  return `<li>${esc(r.text)}${cites}</li>`;
+}
+function vchips(c) {
+  const out = [];
+  if (c.cuisine_match) out.push(`<span class="vchip ${c.cuisine_match}" title="${esc(c.cuisine_why)}">cuisine: ${c.cuisine_match}</span>`);
+  c.checks.forEach((ch) => out.push(`<span class="vchip ${ch.verdict}" title="${esc(ch.why)}">${esc(ch.text)}: ${ch.verdict}</span>`));
+  return `<div class="chips">${out.join("")}</div>`;
+}
+function popupHtml(p) {
+  const c = p.candidate;
+  return `<b>${p.rank}. ${esc(c.name)}</b><br><span class="meta">${esc(c.cuisines.join(", "))}${c.address ? " · " + esc(c.address) : ""}</span>
+    ${c.opening_hours ? `<br><span class="meta">Hours: ${esc(c.opening_hours)}</span>` : ""}
+    <ul>${p.reasons.map(reasonHtml).join("")}</ul>`;
+}
+function highlight(rank, on) {
+  document.querySelectorAll(`.pick[data-rank="${rank}"]`).forEach((el) => el.classList.toggle("hl", on));
+  pickMarkers[rank]?.getElement()?.querySelector(".marker-num")?.classList.toggle("hl", on);
+}
+
+function render(payload) {
+  currentMap = payload;
+  layer.clearLayers(); pickMarkers = {};
+  $("results").classList.remove("hidden");
+  $("warnings").innerHTML = payload.warnings.map((w) => `<div class="warn">${esc(w)}</div>`).join("");
+  renderUnderstood(payload.spec);
+
+  let bounds = null;
+  if (payload.area && payload.area.type) {
+    const area = L.geoJSON(payload.area, { style: { color: css("--area"), weight: 2, fillOpacity: 0.08 } }).addTo(layer);
+    bounds = area.getBounds();
+  }
+  payload.anchors.forEach((a) => {
+    L.marker([a.lat, a.lon], { icon: L.divIcon({ className: "", html: '<div class="marker-anchor">★</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) })
+      .bindPopup(`<b>${esc(a.label)}</b><br><span class="meta">${esc(a.resolved_as || "your location")}</span>`).addTo(layer);
+  });
+  const seen = new Set();
+  payload.picks.forEach((p) => p.candidate.companions.forEach((h) => {
+    L.polyline([[p.candidate.lat, p.candidate.lon], [h.lat, h.lon]], { color: css("--companion"), weight: 1.5, dashArray: "4 4", opacity: 0.7 }).addTo(layer);
+    const key = `${h.name}|${h.lat}|${h.lon}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    L.circleMarker([h.lat, h.lon], { radius: 6, color: "#fff", weight: 2, fillColor: css("--companion"), fillOpacity: 1 })
+      .bindTooltip(`${esc(h.name)} (${esc(h.category.replace("_", " "))})`).addTo(layer);
+  }));
+  payload.picks.forEach((p) => {
+    const c = p.candidate;
+    const m = L.marker([c.lat, c.lon], {
+      icon: L.divIcon({ className: "", html: `<div class="marker-num">${p.rank}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }),
+      zIndexOffset: 1000 - p.rank,
+    }).bindPopup(popupHtml(p)).addTo(layer);
+    m.on("mouseover", () => highlight(p.rank, true));
+    m.on("mouseout", () => highlight(p.rank, false));
+    pickMarkers[p.rank] = m;
+    if (bounds) bounds.extend(m.getLatLng());
+  });
+
+  $("picks").innerHTML = payload.picks.length ? payload.picks.map((p) => {
+    const c = p.candidate;
+    return `<div class="pick" data-rank="${p.rank}">
+      <div class="title"><span class="num">${p.rank}</span><span class="name">${esc(c.name)}</span></div>
+      <div class="meta">${esc(c.cuisines.join(", "))} · ${c.distance_m.map((d) => d + " m").join(" / ")}</div>
+      ${vchips(c)}<ul>${p.reasons.map(reasonHtml).join("")}</ul></div>`;
+  }).join("") : '<div class="meta">Nothing matched.</div>';
+  $("picks").querySelectorAll(".pick").forEach((el) => {
+    const rank = Number(el.dataset.rank);
+    el.addEventListener("mouseenter", () => highlight(rank, true));
+    el.addEventListener("mouseleave", () => highlight(rank, false));
+    el.addEventListener("click", () => { const m = pickMarkers[rank]; map.panTo(m.getLatLng()); m.openPopup(); });
+  });
+  $("excluded").innerHTML = payload.excluded.length
+    ? `<h2>Left out</h2><ul class="excluded">${payload.excluded.map((e) => `<li><b>${esc(e.name)}</b>: ${esc(e.reason)}</li>`).join("")}</ul>` : "";
+  if (bounds) map.fitBounds(bounds, { padding: [24, 24] });
+}
+
+// ---------- start ----------
+(async function init() {
+  try { me = await api("/api/auth/me"); await showApp(); }
+  catch { showAuth(); }
+})();
+</script>
+</body>
+</html>

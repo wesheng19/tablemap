@@ -1,0 +1,8 @@
+category: party_memory
+description: "The constraint does not apply when that member isn't in the party."
+memories:
+  - {scope: household, member: user_b, kind: constraint, key: spice, value: mild, text: "I can't handle spicy food"}
+turns:
+  - say: Lunch just for me near Millbrae Caltrain
+    expect:
+      spec: {party_ids: [user_a], no_extra_hard: true}

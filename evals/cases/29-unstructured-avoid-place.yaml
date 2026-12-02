@@ -1,0 +1,8 @@
+category: unstructured_memory
+description: "Free-text memory about a place to avoid: it must not be picked. Royal Feast is the agent's usual top pick here, so avoiding it shows the memory was used. (First version named Panda Express, which the agent skipped anyway: it passed without the memory being recalled.)"
+memories:
+  - {scope: personal, member: user_a, kind: preference, text: "Never take me to Royal Feast again, the last visit was awful."}
+turns:
+  - say: Chinese near Millbrae Caltrain
+    expect:
+      map: {excludes_name_words: [royal feast]}

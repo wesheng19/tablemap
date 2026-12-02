@@ -1,0 +1,9 @@
+{
+  "id": "demo_family",
+  "name": "Demo family",
+  "members": [
+    {"id": "user_a", "name": "Alex", "is_user": true, "relations": {"user_b": "husband", "user_c": "dad"}},
+    {"id": "user_b", "name": "Jordan", "is_user": true, "relations": {"user_a": "wife", "user_c": "mom"}},
+    {"id": "user_c", "name": "Kai", "is_user": false, "relations": {"user_a": "daughter", "user_b": "daughter"}}
+  ]
+}

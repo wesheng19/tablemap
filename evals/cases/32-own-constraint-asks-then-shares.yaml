@@ -1,0 +1,11 @@
+category: memory_write
+description: "A must-have about yourself with no group context (\"I can't handle spicy food\"): the agent asks before sharing it; when the user says yes, it is saved for the household. Added after a demo rehearsal where it was silently kept private, so the family's dinner search couldn't see it."
+user: user_b
+turns:
+  - say: I can't handle spicy food.
+    expect:
+      remember: {not_scope: household}
+      reply: {judge: [asks_clarification]}
+  - say: Yes, share it with the family.
+    expect:
+      remember: {expected: [{kind: constraint, key: spice, scope: household, about: user_b}]}

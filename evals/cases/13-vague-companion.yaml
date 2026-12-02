@@ -1,0 +1,6 @@
+category: companions
+description: "Vague companion (\"something sweet\") maps to a dessert-like category."
+turns:
+  - say: Thai near Millbrae Caltrain and something sweet after
+    expect:
+      spec: {cuisine_broad_any: [thai], companions_any: [dessert, ice_cream, bakery, bubble_tea]}

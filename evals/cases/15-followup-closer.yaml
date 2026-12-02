@@ -1,0 +1,7 @@
+category: follow_up
+description: "Follow-up tightens the travel limit and keeps the rest."
+turns:
+  - say: Chinese near Millbrae Caltrain
+  - say: Anything closer to the station?
+    expect:
+      spec: {travel_tighter_than_previous: true, keeps_cuisine_from_previous: true, anchor_near: [[37.6003, -122.3867, 400]]}

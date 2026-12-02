@@ -1,0 +1,8 @@
+category: simple
+description: "Plain request with a named anchor."
+turns:
+  - say: Chinese food near Millbrae Caltrain
+    expect:
+      spec: {party_ids: [user_a], anchors_text_contains: [millbrae], anchor_near: [[37.6003, -122.3867, 400]], cuisine_broad_any: [chinese], no_extra_hard: true}
+      tools: {called: [find_restaurants, render_map]}
+      remember: {none: true}

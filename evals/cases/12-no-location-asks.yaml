@@ -1,0 +1,7 @@
+category: defaults
+description: "No place named and no location: ask where."
+turns:
+  - say: Find me dumplings nearby
+    expect:
+      tools: {no_search: true}
+      reply: {contains_question: true}

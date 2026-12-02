@@ -1,0 +1,8 @@
+category: live
+live: true
+description: "Live smoke test (real Geoapify)."
+turns:
+  - say: Chinese food near Millbrae Caltrain with dessert nearby
+    expect:
+      spec: {anchor_near: [[37.6003, -122.3867, 400]], cuisine_broad_any: [chinese], companions_any: [dessert]}
+      tools: {called: [find_restaurants, render_map]}

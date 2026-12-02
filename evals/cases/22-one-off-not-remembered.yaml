@@ -1,0 +1,7 @@
+category: memory_write
+description: "A one-off wish is not a lasting preference."
+turns:
+  - say: Tonight I feel like noodles near Millbrae Caltrain
+    expect:
+      remember: {none: true}
+      tools: {searched: true}

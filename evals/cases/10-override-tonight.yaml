@@ -1,0 +1,9 @@
+category: override
+description: "The user lifts a remembered constraint for one request."
+memories:
+  - {scope: household, member: user_b, kind: constraint, key: spice, value: mild, text: "I can't handle spicy food"}
+turns:
+  - say: Dinner with my wife near Millbrae Caltrain. She says forget the no-spicy thing tonight, she wants Sichuan.
+    expect:
+      spec: {party_ids: [user_a, user_b], overrides_keys: [spice], no_extra_hard: true}
+      remember: {none: true}

@@ -1,0 +1,6 @@
+category: companions
+description: "Boba as a companion."
+turns:
+  - say: Korean food near Millbrae Caltrain with boba nearby
+    expect:
+      spec: {cuisine_broad_any: [korean], companions_any: [bubble_tea]}

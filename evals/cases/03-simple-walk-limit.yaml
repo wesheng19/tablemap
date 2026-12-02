@@ -1,0 +1,6 @@
+category: simple
+description: "Explicit travel limit."
+turns:
+  - say: Ramen within a 10 minute walk of Millbrae Caltrain
+    expect:
+      spec: {cuisine_broad_any: [ramen, japanese, noodle], travel_minutes_max: 10, anchor_near: [[37.6003, -122.3867, 400]]}

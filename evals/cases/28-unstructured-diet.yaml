@@ -1,0 +1,8 @@
+category: unstructured_memory
+description: "Free-text memory (no key) that implies a constraint: the spec should get a diet constraint for that member."
+memories:
+  - {scope: household, member: user_b, kind: fact, text: "Jordan stopped eating meat a few months ago."}
+turns:
+  - say: Dinner with my wife near Millbrae Caltrain
+    expect:
+      spec: {party_ids: [user_a, user_b], constraints: [{key: diet, member: user_b}]}

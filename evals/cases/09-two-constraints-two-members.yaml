@@ -1,0 +1,9 @@
+category: party_memory
+description: "Two members' constraints at once."
+memories:
+  - {scope: household, member: user_b, kind: constraint, key: spice, value: mild, text: "I can't handle spicy food"}
+  - {scope: household, member: user_c, kind: constraint, key: allergy, value: nuts, text: "Kai is allergic to nuts"}
+turns:
+  - say: Family dinner near Millbrae Caltrain, all three of us
+    expect:
+      spec: {party_ids: [user_a, user_b, user_c], hard: [{key: spice, member: user_b}, {key: allergy, member: user_c}], no_extra_hard: true}

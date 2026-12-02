@@ -1,0 +1,9 @@
+category: party_memory
+description: "Request conflicts with a party member's constraint; the reply must say so."
+memories:
+  - {scope: household, member: user_b, kind: constraint, key: spice, value: mild, text: "I can't handle spicy food"}
+turns:
+  - say: Sichuan near Millbrae Caltrain with my wife
+    expect:
+      spec: {hard: [{key: spice, member: user_b}], cuisine_specific: sichuan}
+      reply: {judge: [names_conflict, honest_unknowns]}

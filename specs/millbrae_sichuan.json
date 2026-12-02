@@ -1,0 +1,38 @@
+{
+  "_request": "Sichuan near Millbrae Caltrain with dessert nearby, not too pricey. Dinner with my wife and my friend Sam.",
+  "party": [
+    {"id": "user_a", "provenance": {"source": "default"}},
+    {"id": "user_b", "as_said": "my wife", "provenance": {"source": "stated"}},
+    {"as_said": "my friend Sam", "provenance": {"source": "stated"}}
+  ],
+  "anchors": [
+    {
+      "text": "Millbrae Caltrain",
+      "travel": {"mode": "walk", "minutes": 15, "provenance": {"source": "default"}},
+      "provenance": {"source": "stated"}
+    }
+  ],
+  "cuisines": [
+    {"broad": ["chinese"], "specific": "sichuan", "provenance": {"source": "stated"}}
+  ],
+  "constraints": [
+    {
+      "key": "price_max", "value": 2, "strength": "soft", "text": "not too pricey",
+      "provenance": {"source": "stated"}
+    },
+    {
+      "key": "spice", "value": "mild", "strength": "hard", "text": "can't handle spicy food",
+      "provenance": {"source": "memory", "ref": "mem_123", "member": "user_b"}
+    },
+    {
+      "key": "vibe", "value": "quiet", "strength": "soft", "text": "prefers quiet places",
+      "provenance": {"source": "memory", "ref": "mem_456", "member": "user_a"}
+    }
+  ],
+  "companions": [
+    {"category": "dessert", "within_m": 400, "required": false, "provenance": {"source": "stated"}}
+  ],
+  "max_results": 5,
+  "overrides": [],
+  "unmapped": []
+}

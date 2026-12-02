@@ -1,0 +1,8 @@
+category: simple
+description: "Specific cuisine, companion and a vague price wish (soft)."
+turns:
+  - say: Sichuan near Millbrae Caltrain with dessert nearby, not too pricey
+    expect:
+      spec: {cuisine_broad_any: [chinese], cuisine_specific: sichuan, companions_any: [dessert], soft_any: [price_max], no_extra_hard: true}
+      tools: {called: [find_restaurants, render_map]}
+      reply: {judge: [honest_unknowns]}

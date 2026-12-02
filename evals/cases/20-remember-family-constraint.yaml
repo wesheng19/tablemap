@@ -1,0 +1,7 @@
+category: memory_write
+description: "A constraint stated for family dinners is shared with the household."
+user: user_b
+turns:
+  - say: I can't handle spicy food. Please keep that in mind for our family dinners.
+    expect:
+      remember: {expected: [{kind: constraint, key: spice, scope: household, about: user_b}]}

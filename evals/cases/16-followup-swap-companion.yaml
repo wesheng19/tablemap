@@ -1,0 +1,7 @@
+category: follow_up
+description: "Follow-up swaps the companion and keeps the cuisine."
+turns:
+  - say: Chinese near Millbrae Caltrain with dessert nearby
+  - say: Actually make it boba instead of dessert
+    expect:
+      spec: {companions_any: [bubble_tea], companions_none_of: [dessert], keeps_cuisine_from_previous: true}

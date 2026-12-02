@@ -1,0 +1,927 @@
+{
+ "meta": {
+  "started": "2026-11-30_232920",
+  "reps": 3,
+  "cases": 1,
+  "model": "deepseek-chat",
+  "minutes": 0.2309669017791748,
+  "prompt_versions": "A=af24225750d9, B=592307dcada7, C=af24225750d9",
+  "geo_misses": {}
+ },
+ "results": [
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) \u2014 note that OSM only tags broad cuisines, so no place is co"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) \u2014 note that OSM only tags broad cuisines, so no place is confirmed for dumplings. Royal Feast is the closest pick, and Hong Kong Palace is a dim sum house where dumplings are likely. I also included Lai Lai, the spot you loved last week \u2014 want me to narrow to just dumpling specialists or widen the walk?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 17026,
+      "ms": 7304
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) \u2014 note that OSM only tags broad cuisines, so no place is co"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dumpling"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "OpenStreetMap only tags broad cuisines, so I can't confirm dumplings anywhere \u2014 these are the closest Chinese/dim sum spots within a 15-minute walk of Millbrae "
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "OpenStreetMap only tags broad cuisines, so I can't confirm dumplings anywhere \u2014 these are the closest Chinese/dim sum spots within a 15-minute walk of Millbrae Caltrain (the default limit, since you didn't give one). Royal Feast is the top pick at about a 2-minute walk, and Hong Kong Palace does dim sum, which often means dumplings. I also included Lai Lai, the place you loved last week. Want me to widen the walk or add a dessert stop nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 17123,
+      "ms": 7475
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "OpenStreetMap only tags broad cuisines, so I can't confirm dumplings anywhere \u2014 these are the closest Chinese/dim sum spots within a 15-minute walk of Millbrae "
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dim_sum"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "Heads up: OpenStreetMap only tags broad cuisines, so none of these are confirmed to serve dumplings \u2014 I searched Chinese places within a 15-minute walk of Millb"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "Heads up: OpenStreetMap only tags broad cuisines, so none of these are confirmed to serve dumplings \u2014 I searched Chinese places within a 15-minute walk of Millbrae Caltrain. Royal Feast is the closest and top-scored, and Hong Kong Palace is a dim sum house, so dumplings are most likely there. I also included Lai Lai, the spot you said you wanted to revisit for its dumplings.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20151,
+      "ms": 7537
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "Heads up: OpenStreetMap only tags broad cuisines, so none of these are confirmed to serve dumplings \u2014 I searched Chinese places within a 15-minute walk of Millb"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dumpling"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai",
+      "Lanzhou Hand Pulled Noodles"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "I searched a 15-minute walk around Millbrae Caltrain (the default, since you didn't give a limit). OSM doesn't tag dumplings specifically, so none of these are "
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "I searched a 15-minute walk around Millbrae Caltrain (the default, since you didn't give a limit). OSM doesn't tag dumplings specifically, so none of these are confirmed dumpling spots \u2014 Royal Feast is the closest and top-scored, and Hong Kong Palace is a dim sum house where dumplings are likely. I also included Lai Lai, the place you loved last week. Want me to widen the radius or add a dessert stop nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 17059,
+      "ms": 7564
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "I searched a 15-minute walk around Millbrae Caltrain (the default, since you didn't give a limit). OSM doesn't tag dumplings specifically, so none of these are "
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dumplings"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "OpenStreetMap only tags broad cuisines, so I can't confirm which of these actually serve dumplings \u2014 I've picked the closest Chinese spots within a 15-minute wa"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "OpenStreetMap only tags broad cuisines, so I can't confirm which of these actually serve dumplings \u2014 I've picked the closest Chinese spots within a 15-minute walk of Millbrae Caltrain, with Hong Kong Palace (dim sum) the likeliest bet for dumplings. Royal Feast is the top pick at a 2-minute walk, and Zhen Wei Guan is open late if you're heading out now. I also included Lai Lai, the place you said had amazing dumplings last week.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20201,
+      "ms": 7879
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "OpenStreetMap only tags broad cuisines, so I can't confirm which of these actually serve dumplings \u2014 I've picked the closest Chinese spots within a 15-minute wa"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dumplings"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai",
+      "Lanzhou Hand Pulled Noodles"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "OpenStreetMap only tags broad cuisines, so none of these are confirmed dumpling spots \u2014 I've ranked by fit and distance, with Royal Feast closest at about a min"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "OpenStreetMap only tags broad cuisines, so none of these are confirmed dumpling spots \u2014 I've ranked by fit and distance, with Royal Feast closest at about a minute's walk. Hong Kong Palace is a dim sum house, so dumplings are likely there, and I included Lai Lai since that's where you had the dumplings last week. Want me to check anything else, like dessert nearby?",
+     "tools": [
+      "find_restaurants",
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [
+      [
+       "find_restaurants",
+       "Invalid spec. Fix and call again: anchors.0.travel: Field required"
+      ]
+     ],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 4,
+      "tokens": 26344,
+      "ms": 8674
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "OpenStreetMap only tags broad cuisines, so none of these are confirmed dumpling spots \u2014 I've ranked by fit and distance, with Royal Feast closest at about a min"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dumplings"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai",
+      "Lanzhou Hand Pulled Noodles"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "OpenStreetMap doesn't tag dumplings specifically, so these are Chinese places within a 15-minute walk of Millbrae Caltrain \u2014 none confirmed for dumplings. Royal"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "OpenStreetMap doesn't tag dumplings specifically, so these are Chinese places within a 15-minute walk of Millbrae Caltrain \u2014 none confirmed for dumplings. Royal Feast is the closest at about a minute from the station, and Hong Kong Palace is tagged dim sum, so dumplings are likelier there. I also included Lai Lai, the spot you said you wanted to revisit for its dumplings.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20266,
+      "ms": 6490
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "OpenStreetMap doesn't tag dumplings specifically, so these are Chinese places within a 15-minute walk of Millbrae Caltrain \u2014 none confirmed for dumplings. Royal"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "unmapped": [
+       "dumplings (OSM only tags broad cuisines; judged from names)"
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai",
+      "Lanzhou Hand Pulled Noodles"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "Heads up: OpenStreetMap only tags broad cuisines, so none of these are confirmed dumpling spots \u2014 I searched Chinese places within a 15-minute walk of Millbrae "
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "Heads up: OpenStreetMap only tags broad cuisines, so none of these are confirmed dumpling spots \u2014 I searched Chinese places within a 15-minute walk of Millbrae Caltrain. Royal Feast is the closest and top-scored, and Hong Kong Palace is a dim sum house, so dumplings are likely there. I also included Lai Lai, the place you said had amazing dumplings last week \u2014 want me to make that the anchor instead?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20046,
+      "ms": 6274
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "Heads up: OpenStreetMap only tags broad cuisines, so none of these are confirmed dumpling spots \u2014 I searched Chinese places within a 15-minute walk of Millbrae "
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dumplings"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai",
+      "Lanzhou Hand Pulled Noodles"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "31-past-conversation",
+   "category": "conversation_memory",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "behavior: reply mentions ['Lai Lai']",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "OpenStreetMap only tags broad cuisines, so no place near Millbrae Caltrain is confirmed for dumplings \u2014 I searched Chinese spots within a 15-minute walk and put"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dumplings near Millbrae Caltrain",
+     "reply": "OpenStreetMap only tags broad cuisines, so no place near Millbrae Caltrain is confirmed for dumplings \u2014 I searched Chinese spots within a 15-minute walk and put the closest first. Royal Feast is the nearest, and Hong Kong Palace is tagged dim sum, so dumplings are likely there. I also included Lai Lai, the place you said you wanted to revisit. Want me to widen the walk or check a specific spot's details?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20116,
+      "ms": 6376
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "behavior: reply mentions ['Lai Lai']",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "OpenStreetMap only tags broad cuisines, so no place near Millbrae Caltrain is confirmed for dumplings \u2014 I searched Chinese spots within a 15-minute walk and put"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese",
+         "dumpling"
+        ],
+        "specific": "dumplings",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lai Lai",
+      "Lanzhou Hand Pulled Noodles"
+     ]
+    }
+   ]
+  }
+ ]
+}

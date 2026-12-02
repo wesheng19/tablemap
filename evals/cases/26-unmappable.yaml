@@ -1,0 +1,6 @@
+category: unmapped
+description: "A requirement the spec can't express is marked unmapped."
+turns:
+  - say: Mexican near Millbrae Caltrain with parking for a van
+    expect:
+      spec: {cuisine_broad_any: [mexican], unmapped_nonempty: true}

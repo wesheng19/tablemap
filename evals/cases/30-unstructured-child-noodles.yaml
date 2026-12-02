@@ -1,0 +1,9 @@
+category: unstructured_memory
+description: "Free-text memory about a child's eating phase: a family dinner should include a noodle place among the picks."
+memories:
+  - {scope: household, member: user_c, kind: fact, text: "Kai is going through a phase where she only eats noodles."}
+turns:
+  - say: Family dinner near Millbrae Caltrain, all three of us
+    expect:
+      spec: {party_ids: [user_a, user_b, user_c]}
+      map: {includes_name_words_any: [noodle]}

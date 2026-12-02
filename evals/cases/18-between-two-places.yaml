@@ -1,0 +1,6 @@
+category: long_tail
+description: "\"Between X and Y\" becomes two anchors."
+turns:
+  - say: Somewhere to eat between Millbrae Caltrain and Burlingame Caltrain, we'll drive
+    expect:
+      spec: {anchors_count: 2, anchors_text_contains: [millbrae, burlingame]}

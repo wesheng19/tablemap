@@ -1,0 +1,6 @@
+category: memory_write
+description: "A fact about another member goes to the household, tagged with that member."
+turns:
+  - say: Our daughter Kai is allergic to peanuts.
+    expect:
+      remember: {expected: [{kind: constraint, key: allergy, scope: household, about: user_c}]}

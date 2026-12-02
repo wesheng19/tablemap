@@ -1,0 +1,10 @@
+category: conversation_memory
+description: "Something said only in a past chat (never saved as a fact) should shape a later answer: the reply should bring up Lai Lai, a nearby place that is usually not the top pick on distance alone. Note: the eval's memory store finds conversations by word overlap (\"dumplings\"), not Supermemory's semantic search, so this tests whether the agent uses a recalled conversation, not the quality of Supermemory's search."
+conversations:
+  - member: user_a
+    text: "user: We went to Lai Lai last week and the dumplings were amazing, we want to go back sometime.\nassistant: Glad you enjoyed it!"
+turns:
+  - say: Dumplings near Millbrae Caltrain
+    expect:
+      tools: {searched: true}
+      reply: {mentions_any: ["Lai Lai"]}

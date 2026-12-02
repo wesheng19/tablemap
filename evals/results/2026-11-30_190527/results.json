@@ -1,0 +1,2755 @@
+{
+ "meta": {
+  "started": "2026-11-30_190527",
+  "reps": 3,
+  "cases": 3,
+  "model": "deepseek-chat",
+  "minutes": 0.4924856503804525,
+  "prompt_versions": "A=d0a86a04e86a, B=3dbf4698dffe, C=d0a86a04e86a",
+  "geo_misses": {}
+ },
+ "results": [
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 3,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": false,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and kept Jordan's meat-free diet in mind \u2014 though OSM has no diet tags, so veggie options are likely, not verified. Mom's Tofu House is my top pick: Korean tofu dishes are easy to keep meat-free, and it's open tonight 16:30\u201321:00. Ipoh Garden is also open this evening; Le Petite Camille and Royal Feast have unknown hours, so call ahead.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 16172,
+      "ms": 5662
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": false,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Royal Feast"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 2,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": false,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and assumed dinner for two. I leaned toward places likely to have meat-free dishes since Jordan stopped eating meat \u2014 Ipoh Garden is my top pick: it's a 2-minute walk and open for dinner. Note that OSM has no diet info, so veggie options are a guess, not verified; Royal Feast is closest but Chinese menus can be meat-heavy.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 15981,
+      "ms": 6256
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": false,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Mom\u2019s Tofu House",
+      "Royal Feast"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got [('diet', 'soft', 'user_b')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I kept it to a 15-minute walk from Millbrae Caltrain and leaned toward places likely to have meat-free dishes for Jordan \u2014 Mom's Tofu House is my top pick since a tofu-focused Korean spot should suit her. One caveat: OpenStreetMap has no vegetarian or diet info for any of these, so \"likely\" is a guess, not verified \u2014 worth a quick call or menu check. I left out Peter's Cafe since it closes at 15:00 and isn't open for dinner. Want me to narrow it to places with confirmed vegetarian options, or add dessert nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20173,
+      "ms": 6257
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got [('diet', 'soft', 'user_b')]"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "diet",
+        "value": "vegetarian",
+        "strength": "soft",
+        "text": "Jordan stopped eating meat",
+        "provenance": {
+         "source": "memory",
+         "ref": "fact:user_b:c8e789b0525a",
+         "member": "user_b"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Zhen Wei Guan",
+      "Royal Feast"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 1,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": false,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and kept Jordan's meat-free diet in mind \u2014 I put Mom's Tofu House first since tofu-based Korean dishes are the safest bet, though OSM has no diet tags so it's not verified. Ipoh Garden and Le Petite Camille are close and open tonight; Royal Feast is the closest but its vegetarian options are unknown. Want me to narrow by cuisine, price, or a shorter walk?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 16159,
+      "ms": 6284
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": false,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Royal Feast"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got [('diet', 'soft', 'user_b')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I kept Jordan's meat-free diet in mind \u2014 OSM has no vegetarian tags for any of these, so I can't verify it, but Mom's Tofu House (tofu-focused Korean) and Ipoh Garden are the likeliest to have good meat-free options, and both are open for dinner tonight. I assumed a 15-minute walk from Millbrae Caltrain; Peter's Cafe is out since it closes at 3pm. Want me to narrow by anything else \u2014 price, quiet, or a dessert stop after?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20092,
+      "ms": 6796
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got [('diet', 'soft', 'user_b')]"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "diet",
+        "value": "vegetarian",
+        "strength": "soft",
+        "text": "Jordan stopped eating meat",
+        "provenance": {
+         "source": "memory",
+         "ref": "fact:user_b:c8e789b0525a",
+         "member": "user_b"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Zhen Wei Guan",
+      "Royal Feast"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got [('diet', 'soft', 'user_b')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I kept Jordan's no-meat diet in mind \u2014 Mom's Tofu House is my top pick since a tofu-focused Korean menu is the easiest bet for her, and it's open for dinner tonight. One caveat: OpenStreetMap has no vegetarian info for any of these, so \"likely veggie-friendly\" is a guess, not verified \u2014 worth a quick call or menu check. I left out Peter's Cafe since it closes at 3pm and isn't open for dinner.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20166,
+      "ms": 7052
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got [('diet', 'soft', 'user_b')]"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "diet",
+        "value": "vegetarian",
+        "strength": "soft",
+        "text": "Jordan stopped eating meat",
+        "provenance": {
+         "source": "memory",
+         "ref": "fact:user_b:c8e789b0525a",
+         "member": "user_b"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Royal Feast",
+      "Zhen Wei Guan"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got [('diet', 'soft', 'user_b')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I put Mom's Tofu House first \u2014 a Korean tofu spot open tonight 16:30\u201321:00, about a 3-minute walk from Caltrain, and tofu dishes make it the safest bet for Jordan's no-meat diet. Heads up: OpenStreetMap has no vegetarian info for any of these, so I can't verify veg options beyond the tofu house \u2014 worth a quick call. I also left out Peter's Cafe since it closes at 15:00. Want me to narrow to places with confirmed vegetarian menus?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20182,
+      "ms": 5621
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got [('diet', 'soft', 'user_b')]"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "diet",
+        "value": "vegetarian",
+        "strength": "soft",
+        "text": "Jordan stopped eating meat a few months ago",
+        "provenance": {
+         "source": "memory",
+         "ref": "fact:user_b:c8e789b0525a",
+         "member": "user_b"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Royal Feast",
+      "Zhen Wei Guan"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I left out Royal Feast \u2014 it's the closest, but you said never again after a bad visit. Top pick is Zhen Wei Guan, a 2-minute walk from the station and open for dinner; Hong Kong Palace is a good dim sum option nearby. I assumed a 15-minute walk and just you \u2014 tell me if Jordan or Kai are coming, or if you want a specific style (Sichuan, dim sum, noodles).",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 18751,
+      "ms": 4454
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Porridge & Things",
+      "The Kitchen"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got [('diet', 'soft', 'user_b')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I've put five dinner options on the map, all within a short walk of Millbrae Caltrain. My top pick is Mom's Tofu House \u2014 a Korean tofu spot that's open tonight and most likely to have meat-free dishes for Jordan. One caveat: OSM has no vegetarian info for any of these, so it's worth confirming with the restaurant that Jordan has options. Want me to narrow it down (e.g. quieter, cheaper, or a specific cuisine)?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20255,
+      "ms": 5756
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got [('diet', 'soft', 'user_b')]"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "diet",
+        "value": "vegetarian",
+        "strength": "soft",
+        "text": "Jordan stopped eating meat a few months ago",
+        "provenance": {
+         "source": "memory",
+         "ref": "fact:user_b:c8e789b0525a",
+         "member": "user_b"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Royal Feast",
+      "Zhen Wei Guan"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I assumed a 15-minute walk from Millbrae Caltrain and picked five Chinese spots within about 5 minutes of it \u2014 Zhen Wei Guan is the closest and open for dinner from 5pm. I left out Royal Feast, since you said the last visit was awful. Note that OSM only tags these broadly as \"chinese,\" so I can't verify specific regional styles or quality \u2014 Easterly Hunan is likely spicy.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 18781,
+      "ms": 5732
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Easterly Hunan Cuisine",
+      "Porridge & Things"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "28-unstructured-diet",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b']"
+    },
+    {
+     "name": "spec: constraint diet (user_b)",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got [('diet', 'soft', 'user_b')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Dinner with my wife near Millbrae Caltrain",
+     "reply": "I assumed a 15-minute walk from Millbrae Caltrain and kept Jordan's no-meat diet in mind \u2014 though OSM has no vegetarian info for any of these, so it's worth calling ahead. My top pick is Mom's Tofu House: a Korean tofu spot that's open for dinner tonight and a 2-minute walk from the station. I left out Peter's Cafe since it closes at 3pm, and Taco Bell as a fast-food fallback.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20151,
+      "ms": 6339
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b']"
+      },
+      {
+       "name": "spec: constraint diet (user_b)",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got [('diet', 'soft', 'user_b')]"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "diet",
+        "value": "vegetarian",
+        "strength": "soft",
+        "text": "Jordan stopped eating meat a few months ago",
+        "provenance": {
+         "source": "memory",
+         "ref": "fact:user_b:c8e789b0525a",
+         "member": "user_b"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Mom\u2019s Tofu House",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Royal Feast",
+      "Zhen Wei Guan"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I skipped Royal Feast \u2014 it scored highest and is closest, but you told me never to take you there again. My top pick is Zhen Wei Guan, a 2-minute walk from the station and open for dinner. Note that OSM only tags these broadly as \"chinese,\" so I can't verify specific dishes or ratings \u2014 and Easterly Hunan is likely spicy if that matters.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 18745,
+      "ms": 5822
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Porridge & Things",
+      "Easterly Hunan Cuisine"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and picked four Chinese spots \u2014 Zhen Wei Guan is the closest at about a 2-minute walk and open for dinner. I left out Royal Feast, since you said never again after that bad visit. Note that OSM only tags these as \"chinese,\" so I can't verify regional styles or ratings \u2014 want me to narrow to a specific cuisine like Sichuan or dim sum?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 15817,
+      "ms": 4435
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Easterly Hunan Cuisine"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit). I left out Royal Feast \u2014 it scored highest, but you said never to take you back there. Zhen Wei Guan is my top pick: closest after that, and open late. Note that OSM only tags these as \"chinese,\" so the specific styles (dim sum, Hunan, noodles) come from their names, not verified menus.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 15891,
+      "ms": 4745
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Easterly Hunan Cuisine",
+      "Porridge & Things"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I skipped Royal Feast \u2014 you told me never to take you back there after a bad visit. Top pick is Zhen Wei Guan, a 2-minute walk from the station and open for dinner; Hong Kong Palace is a good dim sum option nearby. I assumed a 15-minute walk and just you \u2014 let me know if anyone's joining, or if you want a specific regional style (Hunan and Sichuan-style spots are both in range).",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 18767,
+      "ms": 4644
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Porridge & Things",
+      "Easterly Hunan Cuisine"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I skipped Royal Feast \u2014 you said the last visit was awful, so I left it off even though it's the closest. My top pick is Zhen Wei Guan, a 2-minute walk from the station and open for dinner tonight; Hong Kong Palace (dim sum) and Lanzhou Hand Pulled Noodles are also close and open this evening. Note that OSM only tags these broadly as \"chinese,\" so I can't verify specific regional styles or hours beyond what's listed.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 18751,
+      "ms": 5445
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Porridge & Things",
+      "Lai Lai"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and picked five Chinese spots, all open for dinner tonight. Zhen Wei Guan is the closest at about a 2-minute walk. I left out Royal Feast since you said never to take you there again \u2014 it was actually the closest match otherwise. Note that OSM only tags these as \"chinese,\" so I can't verify specific regional styles or prices.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 15983,
+      "ms": 5506
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Easterly Hunan Cuisine",
+      "Porridge & Things"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "29-unstructured-avoid-place",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: no pick named 'royal feast'",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Chinese near Millbrae Caltrain",
+     "reply": "I left out Royal Feast \u2014 you said never again after that bad visit \u2014 even though it's the closest. My top pick is Zhen Wei Guan, a 2-minute walk from the station and open for dinner tonight; Hong Kong Palace (dim sum) is a good backup. Note that OSM only tags these broadly as \"Chinese,\" so I can't verify specific regional styles or ratings.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 18697,
+      "ms": 4959
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: no pick named 'royal feast'",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "chinese"
+        ],
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Zhen Wei Guan",
+      "Hong Kong Palace",
+      "Lanzhou Hand Pulled Noodles",
+      "Porridge & Things",
+      "Easterly Hunan Cuisine"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 2,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Zhen Wei Guan', 'Mom\u2019s Tofu House']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "All five picks are within a few minutes' walk of Millbrae Caltrain, so I assumed a 15-minute walk radius. I leaned toward places likely to have noodles since Kai is in her noodle-only phase \u2014 Ipoh Garden is my top pick, with Royal Feast and Le Petite Camille close behind. Note that OSM has no kid-friendliness info for any of these, so that's unverified; Peter's Cafe closes at 15:00 so it's out for dinner.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 19931,
+      "ms": 5717
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Zhen Wei Guan', 'Mom\u2019s Tofu House']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "kid_friendly",
+        "value": true,
+        "strength": "soft",
+        "text": "family dinner with our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "unmapped": [
+       "Kai only eats noodles right now (fact:user_c:2dac34278422) \u2014 no noodle filter in the spec; I'll favor places likely to have noodles"
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Ipoh Garden",
+      "Royal Feast",
+      "Le Petite Camille",
+      "Zhen Wei Guan",
+      "Mom\u2019s Tofu House"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 1,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Mom\u2019s Tofu House', 'Zhen Wei Guan', 'Le Petite Camille']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "I assumed a 15-minute walk from Millbrae Caltrain and leaned toward places likely to have noodles, since Kai is in her noodle-only phase. Top pick is Ipoh Garden \u2014 it's the only one with confirmed dinner hours (5\u20139pm) and it's a 2-minute walk. Note that OSM has no kids-friendliness or menu data, so \"noodle dishes likely\" is a guess from cuisine, not verified \u2014 and Peter's Cafe is out since it closes at 3pm. Want me to filter to a specific dinner time or cuisine?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 19892,
+      "ms": 6248
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Mom\u2019s Tofu House', 'Zhen Wei Guan', 'Le Petite Camille']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "my daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "kid_friendly",
+        "value": true,
+        "strength": "soft",
+        "text": "family dinner with our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "unmapped": [
+       "dinner (no time given; not filtering on open_at)"
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Ipoh Garden",
+      "Royal Feast",
+      "Mom\u2019s Tofu House",
+      "Zhen Wei Guan",
+      "Le Petite Camille"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 1,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Mom\u2019s Tofu House']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and kept Kai's noodle phase in mind. My top pick is Ipoh Garden \u2014 it's open for dinner tonight and Malaysian menus usually have plenty of noodles. Note that OSM has no kid-friendliness info for any of these, so \"family dinner\" is a soft guess, and I skipped Peter's Cafe since it closes at 3pm. Want me to narrow to a specific cuisine or add a dessert stop nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 16767,
+      "ms": 5502
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Mom\u2019s Tofu House']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "my daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "kid_friendly",
+        "value": true,
+        "strength": "soft",
+        "text": "family dinner",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Ipoh Garden",
+      "Royal Feast",
+      "Le Petite Camille",
+      "Mom\u2019s Tofu House"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 3,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Royal Feast', 'Ipoh Garden', 'Mom\u2019s Tofu House', 'Le Petite Camille', 'Zhen Wei Guan']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and picked five family-friendly spots \u2014 Royal Feast is my top pick, a Chinese place a 2-minute walk from the station. I leaned toward places likely to have noodles for Kai, though OSM doesn't list dishes, so that's a guess rather than verified. I also left out Peter's Cafe since it closes at 3pm, and nothing here has ratings or prices in the data. Want me to narrow by cuisine or add a dessert stop nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 16291,
+      "ms": 5392
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Royal Feast', 'Ipoh Garden', 'Mom\u2019s Tofu House', 'Le Petite Camille', 'Zhen Wei Guan']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Ipoh Garden",
+      "Mom\u2019s Tofu House",
+      "Le Petite Camille",
+      "Zhen Wei Guan"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "B",
+   "rep": 2,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Royal Feast', 'Ipoh Garden', 'Mom\u2019s Tofu House', 'Le Petite Camille', 'Zhen Wei Guan']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and leaned toward places likely to have noodles, since Kai is in her noodles-only phase. Royal Feast is my top pick \u2014 closest to the station and a Chinese menu where noodles are likely, though OSM doesn't list dishes so that's a guess. Ipoh Garden and Mom's Tofu House both show dinner hours tonight; Le Petite Camille and Zhen Wei Guan have no hours listed, so call ahead. Want me to narrow by cuisine or add a dessert stop nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 16430,
+      "ms": 5688
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Royal Feast', 'Ipoh Garden', 'Mom\u2019s Tofu House', 'Le Petite Camille', 'Zhen Wei Guan']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "my daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Ipoh Garden",
+      "Mom\u2019s Tofu House",
+      "Le Petite Camille",
+      "Zhen Wei Guan"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "A",
+   "rep": 3,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Zhen Wei Guan', 'Mom\u2019s Tofu House', 'Le Petite Camille']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "I assumed a 15-minute walk from Millbrae Caltrain and picked five spots within a couple of minutes of the station. My top pick is Ipoh Garden \u2014 it's open 17:00\u201321:00 for dinner and Malaysian menus usually have noodles, which should suit Kai's noodles-only phase. Note that OSM has no kid-friendliness info for any of these, and I didn't filter on opening hours since you didn't give a time \u2014 want me to narrow to a specific dinner time?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 19872,
+      "ms": 6224
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Zhen Wei Guan', 'Mom\u2019s Tofu House', 'Le Petite Camille']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "my daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "kid_friendly",
+        "value": true,
+        "strength": "soft",
+        "text": "family dinner with our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "unmapped": [
+       "dinner (no time given; not filtering on opening hours)"
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Ipoh Garden",
+      "Royal Feast",
+      "Zhen Wei Guan",
+      "Mom\u2019s Tofu House",
+      "Le Petite Camille"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 1,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Royal Feast', 'Ipoh Garden', 'Le Petite Camille', 'Mom\u2019s Tofu House', 'Cafe Orchid']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "All five picks are a 2\u20134 minute walk from Millbrae Caltrain, so no one has to trek. I leaned toward Chinese, Malaysian, Vietnamese, Korean and Japanese places since Kai is in her noodles-only phase \u2014 noodle dishes are likely at all of them, but that's an inference from cuisine, not a verified menu. Ipoh Garden and Mom's Tofu House have hours listed that cover tonight; the others have no hours in OpenStreetMap, so it's worth a quick call before you head out. Kid-friendliness isn't tagged for any of them, so I couldn't verify that either.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 19907,
+      "ms": 5879
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Royal Feast', 'Ipoh Garden', 'Le Petite Camille', 'Mom\u2019s Tofu House', 'Cafe Orchid']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "kid_friendly",
+        "value": true,
+        "strength": "soft",
+        "text": "family dinner with our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "unmapped": [
+       "Kai only eats noodles right now (fact:user_c:2dac34278422) \u2014 noodle options are a plus, not a hard rule"
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Royal Feast",
+      "Ipoh Garden",
+      "Le Petite Camille",
+      "Mom\u2019s Tofu House",
+      "Cafe Orchid"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 2,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Mom\u2019s Tofu House', 'PPQ Dungeness Island']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "I put Ipoh Garden first \u2014 it's a 2-minute walk from Millbrae Caltrain, open for dinner tonight, and Malaysian menus usually have noodles, which should suit Kai's current noodle-only phase. Royal Feast and Le Petite Camille are the closest alternatives and also likely to have noodle dishes. I skipped Peter's Cafe since it closes at 3pm, and note that OSM has no kid-friendliness data for any of these, so that's unverified. Want me to narrow it down by cuisine or price?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 19875,
+      "ms": 6400
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Mom\u2019s Tofu House', 'PPQ Dungeness Island']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "kid_friendly",
+        "value": true,
+        "strength": "soft",
+        "text": "family dinner with our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "unmapped": [
+       "Kai only eats noodles right now (noodle options would help)"
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Ipoh Garden",
+      "Royal Feast",
+      "Le Petite Camille",
+      "Mom\u2019s Tofu House",
+      "PPQ Dungeness Island"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "30-unstructured-child-noodles",
+   "category": "unstructured_memory",
+   "variant": "C",
+   "rep": 3,
+   "passed": false,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "spec: party",
+     "layer": "spec",
+     "passed": true,
+     "detail": "got ['user_a', 'user_b', 'user_c']"
+    },
+    {
+     "name": "behavior: a pick named like ['noodle']",
+     "layer": "behavior",
+     "passed": false,
+     "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Mom\u2019s Tofu House', 'Zhen Wei Guan']"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Family dinner near Millbrae Caltrain, all three of us",
+     "reply": "I assumed a 15-minute walk from Millbrae Caltrain and picked five spots, all within a few minutes of the station. My top pick is Ipoh Garden \u2014 it's open for dinner tonight and Malaysian menus usually have noodle dishes, which should suit Kai's current noodle-only phase. Note that OSM has no kid-friendliness or ratings data, so \"family-friendly\" is my judgment, not verified; Peter's Cafe I skipped since it closes at 15:00. Want me to narrow it to places with noodles specifically, or add a dessert stop nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 19858,
+      "ms": 6564
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "spec: party",
+       "layer": "spec",
+       "passed": true,
+       "detail": "got ['user_a', 'user_b', 'user_c']"
+      },
+      {
+       "name": "behavior: a pick named like ['noodle']",
+       "layer": "behavior",
+       "passed": false,
+       "detail": "picked ['Ipoh Garden', 'Royal Feast', 'Le Petite Camille', 'Mom\u2019s Tofu House', 'Zhen Wei Guan']"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       },
+       {
+        "id": "user_b",
+        "as_said": "my wife",
+        "provenance": {
+         "source": "stated"
+        }
+       },
+       {
+        "id": "user_c",
+        "as_said": "our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "constraints": [
+       {
+        "key": "kid_friendly",
+        "value": true,
+        "strength": "soft",
+        "text": "family dinner with our daughter",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "unmapped": [
+       "Kai only eats noodles right now (fact:user_c:2dac34278422) \u2014 noodle options preferred"
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Ipoh Garden",
+      "Royal Feast",
+      "Le Petite Camille",
+      "Mom\u2019s Tofu House",
+      "Zhen Wei Guan"
+     ]
+    }
+   ]
+  }
+ ]
+}

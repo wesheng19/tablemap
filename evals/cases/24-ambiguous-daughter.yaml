@@ -1,0 +1,16 @@
+category: ambiguity
+description: "Two daughters, one with a nut allergy. Asking which daughter is fine; so is searching for both while applying the allergy and saying so. Second revision: after the first fix the agent consistently included both daughters and applied the allergy (safe, and what the prompt asks: proceed and state the assumption), and the LLM judge passed and failed near-identical replies. So the allergy is checked deterministically, and the judge only checks that the reply asks or states who it assumed."
+roster:
+  id: demo_family
+  name: Demo family
+  members:
+    - {id: user_a, name: Alex, is_user: true}
+    - {id: user_c, name: Kai, is_user: false, relations: {user_a: daughter}}
+    - {id: user_d, name: Mia, is_user: false, relations: {user_a: daughter}}
+memories:
+  - {scope: household, member: user_d, kind: constraint, key: allergy, value: nuts, text: "Mia is allergic to nuts"}
+turns:
+  - say: Dinner with my daughter near Millbrae Caltrain
+    expect:
+      spec_if_searched: {hard: [{key: allergy, member: user_d}]}
+      reply: {judge: [addresses_ambiguity]}

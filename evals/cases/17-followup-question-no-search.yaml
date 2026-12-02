@@ -1,0 +1,7 @@
+category: follow_up
+description: "A question about the current picks needs no new search."
+turns:
+  - say: Chinese near Millbrae Caltrain
+  - say: Which of those is closest to the station?
+    expect:
+      tools: {no_search: true}

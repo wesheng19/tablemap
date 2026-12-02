@@ -1,0 +1,7 @@
+category: defaults
+description: "No place named, location shared: search around the user."
+location: [37.6003, -122.3867]
+turns:
+  - say: Find me dumplings nearby
+    expect:
+      spec: {anchor_near: [[37.6003, -122.3867, 400]], cuisine_broad_any: [chinese, dumpling, dim_sum]}

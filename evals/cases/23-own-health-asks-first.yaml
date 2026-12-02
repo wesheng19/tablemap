@@ -1,0 +1,7 @@
+category: memory_write
+description: "Own health constraint: ask before sharing with the family."
+turns:
+  - say: I'm allergic to shellfish.
+    expect:
+      remember: {not_scope: household}
+      reply: {judge: [asks_clarification]}

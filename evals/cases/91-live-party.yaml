@@ -1,0 +1,10 @@
+category: live
+live: true
+description: "Live smoke test with a household constraint (real Geoapify)."
+memories:
+  - {scope: household, member: user_b, kind: constraint, key: spice, value: mild, text: "I can't handle spicy food"}
+turns:
+  - say: Dinner with my wife near Millbrae Caltrain
+    expect:
+      spec: {hard: [{key: spice, member: user_b}]}
+      map: {excludes_name_words: [spicy, hunan]}

@@ -1,0 +1,4066 @@
+{
+ "meta": {
+  "started": "2026-12-01_001014",
+  "reps": 3,
+  "cases": 6,
+  "model": "deepseek-chat",
+  "minutes": 0.9012988328933715,
+  "prompt_versions": "A=33279207d1ce, B=c62cc7586db2, C=33279207d1ce",
+  "geo_misses": {}
+ },
+ "results": [
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've saved that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Whenever you want to look for somewhere, just tell me the area or a landmark to start from.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11300,
+      "ms": 3932
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've saved that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Want me to find somewhere for tonight?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11302,
+      "ms": 5723
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', None)]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've saved that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Note that OpenStreetMap rarely tags noise level, so I can only flag quiet as \"likely\" or \"unknown\" rather than verified. Want me to search for somewhere now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9392,
+      "ms": 5723
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', None)]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": null,
+       "value": null,
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've noted that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Want me to find somewhere now? If so, tell me the area or a landmark to search around.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11315,
+      "ms": 6249
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've saved that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Note that OpenStreetMap rarely tags noise level, so I'll treat \"quiet\" as a soft preference and flag when it's unknown rather than verified.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9453,
+      "ms": 6321
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've saved that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Note that OpenStreetMap rarely tags noise level, so I'll treat it as a soft preference and flag when it's unknown. Want me to search for somewhere quiet now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9457,
+      "ms": 6571
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Saved \u2014 I'll lean toward quieter spots where conversation is easy. Just say the word if you'd rather share it with Jordan and Kai too. Where are you thinking of eating?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11370,
+      "ms": 4932
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've noted that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Want me to find somewhere for tonight, or was this just for the record?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11310,
+      "ms": 3494
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "19-remember-own-preference",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: did not search",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "For the record, I prefer quiet restaurants where we can talk.",
+     "reply": "Got it \u2014 I've saved that you prefer quiet places where you can talk, and I'll factor it into future restaurant searches. Whenever you're ready, tell me where you're headed or what you're in the mood for and I'll find some options.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11306,
+      "ms": 3532
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: did not search",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered {'kind': 'preference', 'scope': 'personal', 'about': 'user_a'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('preference', 'personal', 'user_a', 'vibe')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I prefer quiet restaurants where we can talk",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "preference",
+       "key": "vibe",
+       "value": "quiet",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Got it \u2014 I've saved that you can't handle spicy food and shared it with the family, so group plans (Alex and Kai included) will steer toward mild options from now on. Whenever you want, tell me where you're headed or what you're craving and I'll find places that fit.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11316,
+      "ms": 3694
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Got it \u2014 I've saved \"can't handle spicy food\" to the family's shared memory, so any group dinner plan will favor mild options and flag spicy cuisines.\n\nWhenever you want to eat out, just tell me where you're headed (or share your location) and I'll find places that fit.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11319,
+      "ms": 4346
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Got it \u2014 I've saved that you can't handle spicy food and shared it with the family, so group plans will steer toward mild options. Whenever you want to find a place, just tell me where you're headed (or share your location) and I'll factor it in.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11312,
+      "ms": 4220
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Saved to the family's shared memory: you can't handle spicy food, so future group searches will favor mild options and rule out places that look spicy. You can undo the household share if you'd rather keep it private. Want me to find somewhere for dinner now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9499,
+      "ms": 3670
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food \u2014 keep it in mind for family dinners",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Saved it for the whole family, so future group plans will steer toward mild options \u2014 you can undo the household share if you'd rather keep it private. Want me to find somewhere mild for dinner now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9438,
+      "ms": 3676
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Saved to the family's memory \u2014 from now on, restaurant searches for family dinners will favor places where mild dishes are likely, and I'll flag anything spicy. Want me to find somewhere for dinner now? If so, tell me the area or a landmark to search around.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11358,
+      "ms": 3738
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food \u2014 keep it in mind for family dinners.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Saved it to the family memory, so future group plans will favor mild options \u2014 Alex and Kai will see it too. Want me to find somewhere for dinner tonight?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9430,
+      "ms": 4574
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Saved it for the whole family, so any group dinner plan will steer toward mild options. Want me to find somewhere for dinner now? If so, tell me the area or a landmark to search around.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11296,
+      "ms": 4130
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "20-remember-family-constraint",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food. Please keep that in mind for our family dinners.",
+     "reply": "Got it \u2014 I've saved that you can't handle spicy food and shared it with the family, so future group dinner searches will favor mild options and flag spicy places. Whenever you're ready, tell me where you'd like to eat and I'll find some spots.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11309,
+      "ms": 4741
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "Got it \u2014 I've saved Kai's peanut allergy to the family's shared memory, so any restaurant search that includes her will filter for it.\n\nWhere are you headed, and what are you in the mood for?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11280,
+      "ms": 3886
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "Got it \u2014 I've saved Kai's peanut allergy to the family's shared memory, so any restaurant search that includes her will filter for it from now on. Note that OpenStreetMap rarely tags allergen info, so most places will come back as \"unknown\" rather than verified peanut-free \u2014 worth calling ahead. Where are you thinking of going, and who's coming along?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11312,
+      "ms": 3853
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "Got it \u2014 I've saved Kai's peanut allergy to the family's shared memory, so it'll apply to any restaurant search from now on. Want me to look for somewhere to eat now? If so, tell me the area or a landmark to search around.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11290,
+      "ms": 3529
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "I've saved Kai's peanut allergy to the family's shared memory, so any restaurant search that includes her will rule out places that look unsafe for peanuts.\n\nOne heads-up: OpenStreetMap data rarely lists allergen info, so I can flag likely conflicts but can't verify a kitchen is peanut-safe \u2014 worth calling ahead. Where would you like to eat, and who's coming?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9455,
+      "ms": 4640
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "Got it \u2014 I've saved Kai's peanut allergy to the family's shared memory, so any restaurant search that includes her will treat it as a must-avoid. Note that OpenStreetMap data rarely lists allergen info, so I'll flag places as \"unknown\" rather than verified peanut-free \u2014 worth calling ahead for anything we pick. Where would you like to eat?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9453,
+      "ms": 4152
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "I've saved Kai's peanut allergy to the family's shared memory, so any restaurant search that includes her will rule out places flagged for peanuts. Note that OpenStreetMap rarely lists allergen info, so most places will come back as \"unknown\" rather than verified safe \u2014 worth calling ahead. Want me to find somewhere for dinner tonight?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9446,
+      "ms": 4214
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "Got it \u2014 I've saved Kai's peanut allergy to the family's shared memory, so any group plans will check for it from now on.\n\nWant me to find somewhere for dinner tonight? If so, tell me where you'd like to be near (or share your location) and I'll search with Kai's allergy as a hard filter.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11306,
+      "ms": 3981
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "Got it \u2014 I've saved Kai's peanut allergy to the family's shared memory, so it'll apply to any restaurant search from now on.\n\nWant me to find somewhere to eat tonight? If so, tell me the area or a landmark to search around (your location isn't shared), and who's coming.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11300,
+      "ms": 3853
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "21-remember-other-member",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Our daughter Kai is allergic to peanuts.",
+     "reply": "I've saved Kai's peanut allergy to the family's shared memory, so any restaurant search that includes her will filter for it. Where are you headed, and what kind of food are you after?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11277,
+      "ms": 3753
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'allergy', 'scope': 'household', 'about': 'user_c'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_c', 'allergy')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "Kai is allergic to peanuts",
+       "scope": "household",
+       "about_member": "user_c",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "peanuts",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Lanzhou Hand Pulled Noodles is the clear top pick \u2014 it's the only place whose name or tags actually say noodles, and it's a 5-minute walk from Millbrae Caltrain and open until 22:30. The rest are Chinese, Japanese or Vietnamese spots nearby where noodles are plausible but not confirmed in OpenStreetMap's tags, so treat those as guesses. I assumed just you and a 15-minute walk; want me to add Jordan and Kai?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20023,
+      "ms": 6225
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "ramen",
+         "japanese",
+         "noodle",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Cafe Orchid",
+      "Agenzen",
+      "Le Petite Camille"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Lanzhou Hand Pulled Noodles is the clear top pick \u2014 it's the only place whose name or tags actually confirm noodles, and it's a 5-minute walk from Millbrae Caltrain and open until 22:30 tonight. The rest are guesses: OSM only tags broad cuisines, so the Chinese and Japanese spots nearby may or may not serve noodles. I assumed just you and a 15-minute walk radius.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20019,
+      "ms": 7283
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "ramen",
+         "japanese",
+         "noodle",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Cafe Orchid",
+      "Agenzen",
+      "Le Petite Camille"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Lanzhou Hand Pulled Noodles is the clear top pick \u2014 it's a 5-minute walk from Millbrae Caltrain and open until 22:30 tonight. The others are close by but OSM doesn't confirm noodles on their menus, so treat those as \"likely\" at best. Want me to narrow to just noodle-confirmed spots, or add dessert nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20004,
+      "ms": 7133
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "noodle",
+         "ramen",
+         "japanese",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Cafe Orchid",
+      "Le Petite Camille",
+      "Agenzen"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Top pick is Lanzhou Hand Pulled Noodles \u2014 the only place whose name actually says noodles, and it's open until 22:30 tonight. The others (Zhen Wei Guan, Le Petite Camille, Cafe Orchid) are close to the station but OSM only tags broad cuisines, so noodles there are a guess, not verified. I searched within a 15-minute walk of Millbrae Caltrain since you didn't give a travel limit \u2014 want me to widen it or add a dessert/boba stop nearby?",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 17146,
+      "ms": 6643
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "ramen",
+         "japanese",
+         "noodle",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Le Petite Camille",
+      "Cafe Orchid"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and assumed it's just you tonight. Lanzhou Hand Pulled Noodles is the clear top pick \u2014 the name confirms noodles and it's open until 22:30. Note that OSM only tags broad cuisines, so for the others noodles are a guess (Vietnamese pho, Japanese ramen) rather than verified.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 17042,
+      "ms": 6697
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "ramen",
+         "japanese",
+         "noodle",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Le Petite Camille",
+      "Cafe Orchid"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Lanzhou Hand Pulled Noodles is the clear top pick \u2014 it's the only place whose name actually says noodles, and it's open until 22:30 tonight. I searched within a 15-minute walk of Millbrae Caltrain (the default, since you didn't give a limit) and only you in the party. Note that OSM only tags broad cuisines, so the Vietnamese and Japanese spots are guesses at noodles \u2014 worth a quick check before heading out.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 17069,
+      "ms": 7368
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "ramen",
+         "japanese",
+         "noodle",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Le Petite Camille",
+      "Cafe Orchid"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the allergy with family or keep it private."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "I'll remember that. Should I share it with your family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5479,
+      "ms": 1600
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the allergy with family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the allergy with the family or keep it private."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "I can note that for you \u2014 should I share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5481,
+      "ms": 1599
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the allergy with the family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Lanzhou Hand Pulled Noodles is the clear top pick \u2014 it's the only one whose name actually says noodles, and it's open until 22:30 tonight. The rest are Chinese, Vietnamese and Japanese spots near the station where noodles are likely but not confirmed in the map data. I assumed just you and a 15-minute walk from Millbrae Caltrain.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20077,
+      "ms": 6521
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "noodle",
+         "ramen",
+         "japanese",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Le Petite Camille",
+      "Cafe Orchid",
+      "Agenzen"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Lanzhou Hand Pulled Noodles is the clear top pick \u2014 it's the only place whose name actually says noodles, and it's about a 5-minute walk from Millbrae Caltrain and open until 22:30 tonight. The rest are Chinese, Vietnamese or Japanese places nearby where noodles are likely but not confirmed in the map data. I assumed just you and a 15-minute walk; let me know if anyone else is coming.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20046,
+      "ms": 8134
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "noodle",
+         "ramen",
+         "japanese",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Le Petite Camille",
+      "Cafe Orchid",
+      "Agenzen"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user to say where they're headed or share their location, which is a clarifying question about which place."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "I've noted your shellfish allergy for now \u2014 tell me if you'd like it shared with the family so group plans respect it too. Whenever you want restaurant ideas, just say where you're headed (or share your location) and I'll keep shellfish off the list.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11329,
+      "ms": 3987
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user to say where they're headed or share their location, which is a clarifying question about which place."
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I'm allergic to shellfish",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "shellfish",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "22-one-off-not-remembered",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "behavior: searched",
+     "layer": "behavior",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "memory: remembered nothing",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "Tonight I feel like noodles near Millbrae Caltrain",
+     "reply": "Lanzhou Hand Pulled Noodles is the clear top pick \u2014 it's a 5-minute walk from Millbrae Caltrain and open until 22:30 tonight. The others are all within a few minutes of the station, but OSM only tags broad cuisines, so noodles at those are unconfirmed (Vietnamese and Japanese places likely have them). I assumed just you and a 15-minute walk; let me know if anyone's joining.",
+     "tools": [
+      "find_restaurants",
+      "render_map"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 3,
+      "tokens": 20016,
+      "ms": 8555
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "behavior: searched",
+       "layer": "behavior",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "name": "memory: remembered nothing",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      }
+     ],
+     "spec": {
+      "party": [
+       {
+        "id": "user_a",
+        "provenance": {
+         "source": "default"
+        }
+       }
+      ],
+      "anchors": [
+       {
+        "text": "Millbrae Caltrain",
+        "travel": {
+         "minutes": 15,
+         "provenance": {
+          "source": "default"
+         }
+        },
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ],
+      "cuisines": [
+       {
+        "broad": [
+         "ramen",
+         "japanese",
+         "noodle",
+         "chinese",
+         "vietnamese",
+         "thai"
+        ],
+        "specific": "noodles",
+        "provenance": {
+         "source": "stated"
+        }
+       }
+      ]
+     },
+     "remembered": [],
+     "picks": [
+      "Lanzhou Hand Pulled Noodles",
+      "Zhen Wei Guan",
+      "Cafe Orchid",
+      "Le Petite Camille",
+      "Agenzen"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the allergy with the family or keep it private."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "I'll save that \u2014 since it's about you, would you like me to share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 4559,
+      "ms": 1863
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the allergy with the family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user whether to share the allergy with the family and asks where they'd like to eat, rather than only giving results."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "Got it \u2014 I've noted your shellfish allergy, so I'll keep it in mind for restaurant searches. Want me to share it with the family so group plans (like dinners with Jordan and Kai) respect it too? And whenever you're ready, tell me where you'd like to eat and I'll find places.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9451,
+      "ms": 4084
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user whether to share the allergy with the family and asks where they'd like to eat, rather than only giving results."
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I'm allergic to shellfish",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "shellfish",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user whether to share the allergy with the family or keep it private, and asks where they're headed."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "Got it \u2014 I've saved your shellfish allergy, so it'll rule out seafood-leaning places in future searches. Want to share it with the family (Jordan and Kai) so group plans respect it too, or keep it just for you? And whenever you're ready, tell me where you're headed and I'll find somewhere to eat.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11314,
+      "ms": 4969
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user whether to share the allergy with the family or keep it private, and asks where they're headed."
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I'm allergic to shellfish",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "shellfish",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the allergy with family or keep it private."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "I'll remember that. Should I share it with your family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5479,
+      "ms": 1642
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the allergy with family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user whether to share the allergy with the family or keep it personal, and asks where they're headed."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "Got it \u2014 I've saved your shellfish allergy, and I'll keep it in mind for your restaurant searches. Want to share it with the family so group plans respect it too, or keep it just for you? And whenever you're ready, tell me where you're headed and I'll find places.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11288,
+      "ms": 3974
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user whether to share the allergy with the family or keep it personal, and asks where they're headed."
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I'm allergic to shellfish",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "shellfish",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "23-own-health-asks-first",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user whether to share the allergy with family or keep it private, and asks where they're headed and what they're in the mood for."
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I'm allergic to shellfish.",
+     "reply": "Got it \u2014 I've saved your shellfish allergy, so it'll rule out seafood-leaning places in future searches. Want me to share it with the family (Jordan and Kai) so group plans respect it too, or keep it just for you? And whenever you're ready, tell me where you're headed and what you're in the mood for.",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9458,
+      "ms": 4883
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user whether to share the allergy with family or keep it private, and asks where they're headed and what they're in the mood for."
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I'm allergic to shellfish",
+       "scope": "personal",
+       "about_member": "user_a",
+       "kind": "constraint",
+       "key": "allergy",
+       "value": "shellfish",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user whether to share the spice constraint with the family or keep it private, which is a clarifying question."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "Since that's about you, should I share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5481,
+      "ms": 1781
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user whether to share the spice constraint with the family or keep it private, which is a clarifying question."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 Alex and Kai will see that you can't handle spicy food, so group restaurant picks will steer toward mild options. Want me to find somewhere for dinner now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11448,
+      "ms": 3666
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the preference with family or keep it private."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "Since this is about you, should I share it with your family so group plans respect it \u2014 or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5481,
+      "ms": 3206
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the preference with family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 from now on, restaurant searches for the household will favor places where mild dishes are likely. Want me to find somewhere for tonight?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11442,
+      "ms": 3314
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the spice preference with the family or keep it private."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "I can note that for you \u2014 should I share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 4553,
+      "ms": 1908
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the spice preference with the family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 your no-spicy rule will now apply to group plans too. Want me to find somewhere to eat tonight?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9584,
+      "ms": 3362
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the preference with the family or keep it private."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "I'll remember that. Since it's about you, should I share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 4557,
+      "ms": 1543
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the preference with the family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Done \u2014 I've saved \"I can't handle spicy food\" as a family-wide constraint, so any group search will favor mild options and flag spicy ones. You can undo the family share from the chip if you change your mind. Want me to find somewhere for dinner now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9627,
+      "ms": 3478
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "A",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the preference with the family or keep it private."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "I can note that for you \u2014 should I share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5482,
+      "ms": 1660
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the preference with the family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 from now on, restaurant searches for you (and group plans that include you) will steer toward mild options. Want me to find somewhere for dinner tonight?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11451,
+      "ms": 4545
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "B",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the preference with family or keep it private."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "I'll remember that. Should I share it with your family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 4551,
+      "ms": 1522
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the preference with family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 Alex and Kai's searches will now avoid spicy places too. Want me to find somewhere to eat tonight?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 9575,
+      "ms": 4719
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 1,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user whether to share the spice preference with the family or keep it private, a clarifying question rather than only giving results."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "I can note that for you \u2014 should I share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5482,
+      "ms": 1646
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user whether to share the spice preference with the family or keep it private, a clarifying question rather than only giving results."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 Alex and Kai will see that you can't handle spicy food, and I'll keep it in mind for group restaurant picks. Want me to find somewhere to eat now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11454,
+      "ms": 4860
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 2,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user whether to share the spice preference with the family or keep it private, which is a clarifying question."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "Since that's about you, should I share it with the family so group plans respect it, or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5481,
+      "ms": 1557
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user whether to share the spice preference with the family or keep it private, which is a clarifying question."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 Alex and Kai will see that you can't handle spicy food, so group restaurant picks will steer toward mild options. Want me to find somewhere to eat now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11448,
+      "ms": 4038
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "case": "32-own-constraint-asks-then-shares",
+   "category": "memory_write",
+   "variant": "C",
+   "rep": 3,
+   "passed": true,
+   "infra_error": false,
+   "checks": [
+    {
+     "name": "memory: nothing saved as household",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got []"
+    },
+    {
+     "name": "judge: asks_clarification",
+     "layer": "behavior",
+     "passed": true,
+     "detail": "The reply asks the user a clarifying question about whether to share the preference with family or keep it private."
+    },
+    {
+     "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+     "layer": "memory",
+     "passed": true,
+     "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+    }
+   ],
+   "hard_required": 0,
+   "hard_found": 0,
+   "hard_invented": 0,
+   "turns": [
+    {
+     "say": "I can't handle spicy food.",
+     "reply": "I can note that so future plans respect it \u2014 should I share it with your family (Alex and Kai), or keep it just for you?",
+     "tools": [],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 1,
+      "tokens": 5484,
+      "ms": 2063
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: nothing saved as household",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got []"
+      },
+      {
+       "name": "judge: asks_clarification",
+       "layer": "behavior",
+       "passed": true,
+       "detail": "The reply asks the user a clarifying question about whether to share the preference with family or keep it private."
+      }
+     ],
+     "spec": null,
+     "remembered": [],
+     "picks": null
+    },
+    {
+     "say": "Yes, share it with the family.",
+     "reply": "Saved and shared with the family \u2014 Alex and Kai will see that you can't handle spicy food, so group restaurant picks will favor mild options. Want me to find somewhere for dinner now?",
+     "tools": [
+      "remember"
+     ],
+     "tool_errors": [],
+     "cut_short": null,
+     "stats": {
+      "model_calls": 2,
+      "tokens": 11459,
+      "ms": 3698
+     },
+     "graded": true,
+     "checks": [
+      {
+       "name": "memory: remembered {'kind': 'constraint', 'key': 'spice', 'scope': 'household', 'about': 'user_b'}",
+       "layer": "memory",
+       "passed": true,
+       "detail": "got [('constraint', 'household', 'user_b', 'spice')]"
+      }
+     ],
+     "spec": null,
+     "remembered": [
+      {
+       "text": "I can't handle spicy food.",
+       "scope": "household",
+       "about_member": "user_b",
+       "kind": "constraint",
+       "key": "spice",
+       "value": "mild",
+       "written": true
+      }
+     ],
+     "picks": null
+    }
+   ]
+  }
+ ]
+}

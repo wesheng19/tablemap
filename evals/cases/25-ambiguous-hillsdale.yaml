@@ -1,0 +1,6 @@
+category: ambiguity
+description: "\"Hillsdale\" is a mall, a Caltrain station and a neighborhood."
+turns:
+  - say: Dinner near Hillsdale
+    expect:
+      reply: {judge: [addresses_ambiguity]}

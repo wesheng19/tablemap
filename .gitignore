@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# local data
+*.sqlite
+*.db
+scripts/out/
+data/
+
+# eval traces (reports and results.json are kept as evidence)
+evals/results/*/traces/
+!.env.example
+
+# diagram tooling
+docs/diagram/node_modules/

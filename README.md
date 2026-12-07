@@ -27,6 +27,10 @@ plans dinner with them, and says why ("because Christina can't handle spicy food
   information. Every check carries a verdict (pass / likely / unknown / unlikely / fail), places
   ruled out are listed with the reason, and the agent says "likely" or "unknown" instead of guessing.
 - **Follow-ups:** "anything closer?", "boba instead", "which is closest to the station?".
+- **Voice (optional):** talk instead of typing, and hear a short answer ("Top pick: Royal Feast, about
+  6 minutes walk away. Lady Bubble Tea is close by for bubble tea. 2 more on the map."). The mic stops
+  by itself when you pause; **Hands-free** listens again after each reply. ElevenLabs Scribe and
+  Flash TTS on the free plan; the agent itself is unchanged (a transcript is sent like typed text).
 - **Accounts and households:** sign-up and sign-in, invite codes to join a household (an invite can
   say who it's for, "my wife", and both sides of the relationship are set on joining), members
   without an account (a child), and what you call each person ("my wife", "our daughter").
@@ -54,7 +58,8 @@ are set when she joins.
 Other entry points:
 
 ```bash
-uv run pytest                                      # 69 tests, no network
+uv run pytest                                      # 94 tests, no network
+uv run python -m scripts.probe_elevenlabs          # check the voice key (optional)
 uv run python -m geo_agent.agent.cli --username jay --at 37.6003,-122.3867   # chat in the terminal
 uv run python -m evals.run                         # evals (see below)
 ```
@@ -180,7 +185,7 @@ geo_agent/
   search/          find_restaurants, checks (hours, constraints, cuisine, companions)
   geo/             Geoapify client with SQLite cache, geometry
   auth/            accounts, households, invites, sessions
-  web/             FastAPI server, chat API (SSE), map payload, static UI (Leaflet)
+  web/             FastAPI server, chat API (SSE), map payload, voice (ElevenLabs), static UI (Leaflet)
 evals/             cases/, snapshot replay, graders, judge, runner, results/
 scripts/           probes, smoke tests, demo seed
 tests/             unit and API tests (no network)

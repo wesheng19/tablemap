@@ -62,6 +62,12 @@
   .composer .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
   .composer .row label { margin: 0; flex: 1; display: flex; align-items: center; gap: 6px; color: var(--muted); }
   .composer .row label input { width: auto; }
+  .composer .row label.hf { flex: none; }
+  #micBtn { background: #fff; color: var(--ink); border: 1px solid var(--line); min-width: 42px; }
+  #micBtn.listening { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s ease-in-out infinite; }
+  #micBtn.working { opacity: .6; cursor: wait; }
+  #micBtn.speaking { border-color: var(--accent); color: var(--accent); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(185,28,28,.2); } }
 
   /* results */
   .understood li { margin: 3px 0; }
@@ -157,6 +163,8 @@
       <textarea id="message" placeholder="e.g. Sichuan near Millbrae Caltrain with dessert nearby" maxlength="2000"></textarea>
       <div class="row">
         <label><input type="checkbox" id="useLocation"> Use my location</label>
+        <label class="hf voice-ui hidden" title="After each spoken reply, listen again automatically"><input type="checkbox" id="handsFree"> Hands-free</label>
+        <button type="button" id="micBtn" class="voice-ui hidden" title="Talk (stops by itself when you pause)" aria-label="Talk">🎤</button>
         <button type="submit" id="sendBtn">Send</button>
       </div>
     </form>
@@ -238,6 +246,7 @@ async function showApp() {
   if (!state.messages.length) showEmptyChat();
   state.messages.forEach((m) => addMessage(m.role === "user" ? "user" : "agent", m.text));
   if (state.map) render(state.map); else clearResults();
+  initVoice();
 }
 function renderWho() {
   $("whoName").textContent = me.user.display_name;
@@ -283,6 +292,9 @@ $("composer").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = $("message").value.trim();
   if (!text || busy) return;
+  const spoken = voice.nextTurnSpoken; voice.nextTurnSpoken = false;   // came from the mic: answer out loud
+  let speech = null, saying = null;
+  if (voice.enabled) stopSpeaking();
   busy = true; $("sendBtn").disabled = true; $("message").value = "";
   addMessage("user", text);
   // refresh the household first, so people who joined since this page loaded show by name
@@ -298,16 +310,134 @@ $("composer").addEventListener("submit", async (e) => {
   pending.appendChild(prog);
   try {
     await streamChat({ message: text, location: location_ }, {
-      progress: (d) => { prog.textContent = d.text; scrollChat(); },
-      result: (d) => { gotNewMap = !!d.map; showResult(pending, d); },
-      error: (d) => { pending.textContent = d.message; },
+      progress: (d) => {
+        prog.textContent = d.text; scrollChat();
+        // say one progress line that shows what was understood ("Searching near Millbrae Caltrain…")
+        if (spoken && !voice.saidProgress && /^(Searching near|Looking up) /.test(d.text)) { voice.saidProgress = true; saying = say(d.text); }
+      },
+      result: (d) => { gotNewMap = !!d.map; showResult(pending, d); speech = d.speech || d.reply; },
+      error: (d) => { pending.textContent = d.message; speech = d.message; },
     });
   } catch (err) { pending.textContent = err.message; }
   finally {
     if (!gotNewMap && previous) render(previous);   // a question about the picks, or a failed turn
     busy = false; $("sendBtn").disabled = false; $("message").focus();
+    if (spoken) {   // let the progress line finish, then the summary, then listen again in hands-free mode
+      voice.saidProgress = false;
+      Promise.resolve(saying).then(() => say(speech)).then(() => { if (voice.handsFree) startListening(); });
+    }
   }
 });
+
+// ---------- voice (voice.py): mic -> Scribe -> chat as typed text; reply summary -> TTS ----------
+const voice = { enabled: false, rec: null, audio: null, endAudio: null, nextTurnSpoken: false, saidProgress: false,
+                handsFree: false, ticket: 0 };
+async function initVoice() {
+  if (voice.enabled) return;
+  const supported = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  const cfg = await api("/api/voice/config").catch(() => ({ enabled: false }));
+  voice.enabled = supported && cfg.enabled;
+  document.querySelectorAll(".voice-ui").forEach((el) => el.classList.toggle("hidden", !voice.enabled));
+}
+function micState(state) {   // idle | listening | working | speaking
+  const b = $("micBtn");
+  b.className = state === "idle" ? "" : state;
+  b.textContent = state === "listening" ? "■" : state === "working" ? "…" : state === "speaking" ? "🔊" : "🎤";
+  b.title = { idle: "Talk (stops by itself when you pause)", listening: "Stop and send", working: "Transcribing…",
+              speaking: "Stop speaking and talk" }[state];
+}
+$("handsFree").addEventListener("change", (e) => { voice.handsFree = e.target.checked; if (voice.handsFree && !busy) startListening(); });
+$("micBtn").addEventListener("click", () => {
+  if (voice.rec) { voice.rec.stop(); return; }   // send what was said so far
+  stopSpeaking();
+  startListening();
+});
+
+// play text through /api/voice/speak; resolves when it ends, fails or is stopped
+async function say(text) {
+  if (!voice.enabled || !text) return;
+  stopSpeaking();
+  const ticket = ++voice.ticket;
+  let url;
+  try {
+    const r = await fetch("/api/voice/speak", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify({ text: text.slice(0, 400) }) });
+    if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.detail || "Voice failed."); }
+    url = URL.createObjectURL(await r.blob());
+  } catch (err) { console.warn("speak:", err.message); return; }
+  if (ticket !== voice.ticket || voice.rec) { URL.revokeObjectURL(url); return; }   // superseded meanwhile
+  const audio = new Audio(url);
+  voice.audio = audio;
+  micState("speaking");
+  await new Promise((resolve) => {
+    voice.endAudio = resolve;
+    audio.onended = audio.onerror = resolve;
+    audio.play().catch(resolve);
+  });
+  URL.revokeObjectURL(url);
+  if (voice.audio === audio) { voice.audio = null; voice.endAudio = null; if (!voice.rec) micState("idle"); }
+}
+function stopSpeaking() {
+  voice.ticket++;
+  if (voice.audio) { voice.audio.pause(); voice.endAudio?.(); voice.audio = null; voice.endAudio = null; }
+  if (!voice.rec) micState("idle");
+}
+
+// record until a pause after speech (or the button); nothing heard for a while -> cancel
+async function startListening() {
+  if (!voice.enabled || voice.rec || busy) return;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch { addNote("The microphone is blocked in your browser."); $("handsFree").checked = voice.handsFree = false; return; }
+  const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find((t) => MediaRecorder.isTypeSupported(t));
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  const chunks = [];
+  let heard = false;
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  voice.rec = rec;
+  micState("listening");
+
+  // voice activity: RMS over the noise level measured in the first 300 ms
+  const ctx = new AudioContext(), analyser = ctx.createAnalyser();
+  ctx.createMediaStreamSource(stream).connect(analyser);
+  analyser.fftSize = 1024;
+  const buf = new Float32Array(analyser.fftSize), t0 = performance.now();
+  let noise = 0, noiseN = 0, loudSince = 0, quietSince = 0;
+  const timer = setInterval(() => {
+    analyser.getFloatTimeDomainData(buf);
+    const rms = Math.sqrt(buf.reduce((s, x) => s + x * x, 0) / buf.length), now = performance.now();
+    if (now - t0 < 300) { noise += rms; noiseN++; return; }
+    const loud = rms > Math.max(0.015, (noise / Math.max(1, noiseN)) * 2.5);
+    if (loud) { quietSince = 0; loudSince ||= now; if (now - loudSince > 150) heard = true; }
+    else { loudSince = 0; quietSince ||= now; }
+    if (heard && quietSince && now - quietSince > 1200) rec.stop();   // finished talking
+    else if (!heard && now - t0 > 8000) rec.stop();                     // nobody spoke
+    else if (now - t0 > 30000) rec.stop();                              // cap
+  }, 50);
+
+  rec.onstop = async () => {
+    clearInterval(timer); ctx.close(); stream.getTracks().forEach((t) => t.stop());
+    voice.rec = null;
+    if (!heard) {
+      micState("idle");
+      if (voice.handsFree) addNote("Hands-free is paused: I didn't hear anything. Click 🎤 to talk.");
+      return;
+    }
+    micState("working");
+    const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+    try {
+      const r = await fetch("/api/voice/transcribe", { method: "POST", headers: { "Content-Type": blob.type }, body: blob });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Couldn't transcribe that.");
+      micState("idle");
+      if (!d.text) { addNote("I didn't catch that. Try again?"); return; }
+      $("message").value = d.text;
+      voice.nextTurnSpoken = true;
+      $("composer").requestSubmit();
+    } catch (err) { micState("idle"); addNote(err.message); }
+  };
+  rec.start();
+}
 
 async function streamChat(body, handlers) {
   const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });

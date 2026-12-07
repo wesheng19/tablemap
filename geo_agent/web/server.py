@@ -4,7 +4,7 @@ Run: uv run uvicorn geo_agent.web.server:app --reload   then open http://localho
 
 Every /api endpoint except sign-up and sign-in requires a signed-in session (cookie).
 Settings (.env): SESSION_SECRET (required for sessions that survive restarts), COOKIE_SECURE=1 when
-served over HTTPS.
+served over HTTPS, ELEVENLABS_API_KEY to turn on voice (voice.py).
 """
 
 import json
@@ -31,6 +31,8 @@ from ..spec import ResolvedSpec
 from .chat_api import ChatHub
 from .chat_api import router as chat_router
 from .mapview import MapPayload, build_payload
+from .voice import ElevenLabs
+from .voice import router as voice_router
 
 load_dotenv()
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,7 +61,8 @@ def default_agent_factory():
 
 
 def create_app(db_path: Path = DEFAULT_DB, session_secret: str | None = None, store: MemoryStore | None = None,
-               make_agent=None) -> FastAPI:
+               make_agent=None, voice: ElevenLabs | None | bool = True) -> FastAPI:
+    """`voice`: a client, None (off), or True (from ELEVENLABS_API_KEY)."""
     app = FastAPI(title="Geo agent")
     secret = session_secret or os.environ.get("SESSION_SECRET")
     if not secret:
@@ -70,7 +73,9 @@ def create_app(db_path: Path = DEFAULT_DB, session_secret: str | None = None, st
     app.state.auth = AuthService(Database(db_path))
     app.state.chat = ChatHub(app.state.auth, store or default_store(), make_agent or default_agent_factory())
     app.include_router(auth_router)
+    app.state.voice = ElevenLabs.from_env() if voice is True else voice or None
     app.include_router(chat_router)
+    app.include_router(voice_router)
 
     @app.get("/")
     def index():

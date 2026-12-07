@@ -1,6 +1,7 @@
 """Chat endpoints (DESIGN.md section 4).
 
-- POST /api/chat           {message, location?} -> server-sent events: progress..., then result (or error)
+- POST /api/chat           {message, location?} -> server-sent events: progress..., then result (or error);
+                           the result carries `speech`, a short version for voice (voice.py)
 - GET  /api/chat/state     the current chat (messages + map), to restore the page after a reload
 - POST /api/chat/new       start a new chat
 - POST /api/feedback       {rating?, chosen_place_id?}: the overall feedback row, once per search
@@ -28,6 +29,7 @@ from ..auth.api import auth_service, current_user
 from ..auth.service import AuthService, User
 from ..context.memory import Fact, MemoryStore
 from ..spec import ResolvedSpec
+from .voice import spoken_summary
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
@@ -100,7 +102,7 @@ def chat(body: ChatBody, request: Request, user: User = Depends(current_user), h
                 res = agent.run_turn(rt, body.message, location, on_progress=lambda t: events.put(("progress", {"text": t})))
                 if res.map:
                     rt.last_map = res.map
-                events.put(("result", res.model_dump(mode="json")))
+                events.put(("result", {**res.model_dump(mode="json"), "speech": spoken_summary(res)}))
             except Exception:  # noqa: BLE001
                 log.exception("chat turn failed")
                 events.put(("error", {"message": "Something went wrong on our side. Please try again."}))
